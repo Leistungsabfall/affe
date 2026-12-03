@@ -1,5 +1,9 @@
 # Changelog
 
+## dev
+
+* Fix scrollbar behavior on files containing wrapped lines
+
 ## 1.1.6 - 2026-10-22
 
 * Performance improvements

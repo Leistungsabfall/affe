@@ -169,17 +169,33 @@ class ScrollbarMargin(Margin):
             window_height -= 2
 
         try:
-            fraction_visible = len(window_render_info.displayed_lines) / float(content_height)
+            # `displayed_lines` contains one entry per screen row, so with line
+            # wrapping the same input line appears multiple times. Count each
+            # input line only once, because `content_height` and
+            # `vertical_scroll` are measured in input lines as well.
+            # Patched by Leistungsabfall
+            displayed_lines = window_render_info.displayed_lines
+            visible_line_count = len(set(displayed_lines))
+            last_line_visible = (content_height - 1) in displayed_lines
             fraction_above = window_render_info.vertical_scroll / float(content_height)
+            fraction_end = (window_render_info.vertical_scroll + visible_line_count) / float(content_height)
 
-            scrollbar_height = int(min(window_height, max(1, window_height * fraction_visible)))
-            scrollbar_top = int(window_height * fraction_above)
+            # Compute top and bottom edge independently. Rounding the top and the
+            # height down separately would leave a gap below the button at the end.
+            scrollbar_top = min(int(window_height * fraction_above), window_height - 1)
+            if last_line_visible:
+                scrollbar_bottom = window_height
+            else:
+                scrollbar_bottom = int(window_height * fraction_end)
+            # At least one row high, never past the bottom of the window.
+            scrollbar_bottom = min(window_height, max(scrollbar_top + 1, scrollbar_bottom))
+            scrollbar_height = scrollbar_bottom - scrollbar_top
         except ZeroDivisionError:
             return []
         else:
             def is_scroll_button(row):
                 " True if we should display a button on this row. "
-                return scrollbar_top <= row <= scrollbar_top + scrollbar_height
+                return scrollbar_top <= row < scrollbar_top + scrollbar_height
 
             # Up arrow.
             result = []
