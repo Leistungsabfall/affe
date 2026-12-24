@@ -860,8 +860,9 @@ fn the_checkout_runs_off_the_ui_thread_when_there_is_an_event_loop() {
     f.h.ctrl('g');
     perform(&mut f);
     // Started, not finished by the handler: the text is still the changed one until the event.
+    // `git checkout` replaces the file, so it can be missing for a moment while it runs.
     let deadline = Instant::now() + Duration::from_secs(20);
-    while f.disk() != "one\n" {
+    while fs::read_to_string(&f.path).ok().as_deref() != Some("one\n") {
         assert!(Instant::now() < deadline, "git checkout did not finish");
         std::thread::sleep(Duration::from_millis(5));
     }
