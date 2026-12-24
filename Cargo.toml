@@ -37,3 +37,13 @@ criterion = { version = "=0.8.2", default-features = false, features = ["cargo_b
 bzip2 = "=0.6.1"
 # Pseudo-terminals (`openpty`) for the startup and idle-CPU tests; dev-dependency of `affe` only.
 libc = "=0.2.191"
+
+# The release archives (scripts/package_release.sh): the release profile with whole-program
+# optimisation. Measured on Apple silicon: about 12% smaller (stripped 4.14 -> 3.65 MB) and 1-3%
+# faster highlighting. Kept out of `release` so that `cargo test --release` and the benchmarks do
+# not pay the longer link times. `opt-level = "s"` (another 10% smaller, 10% slower) and
+# `panic = "abort"` (a panicking worker thread would end the editor) are deliberately not used.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

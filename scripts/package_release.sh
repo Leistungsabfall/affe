@@ -28,9 +28,10 @@ fi
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 
-AFFE_VERSION="$VERSION" cargo build --release --locked -p affe --target "$TARGET"
+# The `dist` profile is `release` with whole-program optimisation (see Cargo.toml).
+AFFE_VERSION="$VERSION" cargo build --profile dist --locked -p affe --target "$TARGET"
 
-BINARY="target/$TARGET/release/affe"
+BINARY="target/$TARGET/dist/affe"
 STAGE=$(mktemp -d "${TMPDIR:-/tmp}/affe-package.XXXXXX")
 trap 'rm -rf "$STAGE"' EXIT
 
