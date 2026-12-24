@@ -6,6 +6,8 @@
 //! * Release builds: the 100 000-line file, a 5 s settle time, a 5 s window, at most 1% CPU.
 //! * Debug builds: a 2 000-line file (the unoptimised highlighter would take minutes for 100 000
 //!   lines), a 3 s settle time and window, at most 10% CPU.
+//! * After the settle time the test waits for a second under the threshold (at most 2 minutes)
+//!   before the window, so a slow machine still catching up does not fail it.
 //! * `AFFE_IDLE_THRESHOLD_PCT` overrides the threshold.
 //!
 //! The CPU time comes from `/proc/<pid>/stat` on Linux and `ps` on macOS. The test is skipped,
@@ -89,11 +91,16 @@ fn an_idle_editor_uses_no_cpu() {
         if running.child.try_wait().ok()?.is_some() {
             panic!("the editor exited by itself");
         }
-        let cpu0 = cpu_time(pid)?;
-        let t0 = Instant::now();
-        std::thread::sleep(Duration::from_secs(window));
-        let cpu1 = cpu_time(pid)?;
-        Some((cpu1.saturating_sub(cpu0), t0.elapsed()))
+        // The start-up work takes longer on slow machines (shared CI runners): wait for a quiet
+        // second before the measured window, for at most START_UP_LIMIT.
+        let limit = Instant::now() + START_UP_LIMIT;
+        loop {
+            let (cpu, wall) = cpu_over(pid, Duration::from_secs(1))?;
+            if percent(cpu, wall) <= threshold || Instant::now() >= limit {
+                break;
+            }
+        }
+        cpu_over(pid, Duration::from_secs(window))
     })();
 
     let _ = running.child.kill();
@@ -103,7 +110,7 @@ fn an_idle_editor_uses_no_cpu() {
         eprintln!("skipped: the CPU time of the process cannot be read here");
         return;
     };
-    let percent = 100.0 * cpu.as_secs_f64() / wall.as_secs_f64();
+    let percent = percent(cpu, wall);
     println!(
         "idle CPU, {lines} lines: {:.3} s of CPU in {:.2} s = {percent:.3}% of one core (threshold {threshold}%)",
         cpu.as_secs_f64(),
@@ -113,4 +120,21 @@ fn an_idle_editor_uses_no_cpu() {
         percent <= threshold,
         "idle CPU use {percent:.3}% exceeds {threshold}%"
     );
+}
+
+/// How long the start-up work may take at most before the idle window is measured anyway.
+const START_UP_LIMIT: Duration = Duration::from_secs(120);
+
+/// The CPU time `pid` uses over the next `window`, and the wall time that took.
+fn cpu_over(pid: u32, window: Duration) -> Option<(Duration, Duration)> {
+    let cpu0 = cpu_time(pid)?;
+    let t0 = Instant::now();
+    std::thread::sleep(window);
+    let cpu1 = cpu_time(pid)?;
+    Some((cpu1.saturating_sub(cpu0), t0.elapsed()))
+}
+
+/// `cpu` as a percentage of one core over `wall`.
+fn percent(cpu: Duration, wall: Duration) -> f64 {
+    100.0 * cpu.as_secs_f64() / wall.as_secs_f64()
 }
