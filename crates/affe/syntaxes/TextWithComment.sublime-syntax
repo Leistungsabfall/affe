@@ -1,0 +1,20 @@
+%YAML 1.2
+---
+# Port of 149165e:src/lexers/text_with_comment_lexer.py (Requirement 42.1, 42.2).
+#
+# Plain text in which `#` starts a comment, but only at the very beginning of a line or after a
+# space/tab: `text#foo` and `text# foo` contain no comment, `    # x` does. There is no string
+# awareness. The syntax is hidden: it is only ever selected by the syntax mapping, never by
+# file-name, extension or first-line lookup.
+#
+# Lines are matched together with their trailing newline (the syntax set is built with
+# `lines_include_newline`), so `.*` stops in front of `\n` and the newline stays unscoped text.
+name: TextWithComment
+hidden: true
+scope: text.plain.comments
+contexts:
+  main:
+    - match: '^#.*$'
+      scope: comment.line.number-sign
+    - match: '(?<=[ \t])#.*$'
+      scope: comment.line.number-sign

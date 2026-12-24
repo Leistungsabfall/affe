@@ -1,0 +1,17 @@
+---
+source: crates/affe/src/editor/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| 1
+|
+|
+--- styles ---
+|aaabbbbbbbbbbbbbbcd
+|dddbbbbbbbbbbbbbbcd
+|dddbbbbbbbbbbbbbbcd
+a = #444444 on #888888
+b = #cccccc on #333333
+c = #cccccc on #888888
+d = #cccccc on #444444
+cursor = 5,0

@@ -1,0 +1,38 @@
+---
+source: crates/igel/src/widgets/menu.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Empty  Help
+|┌────────────────────────────┐
+|│  Save              Ctrl+S  │xt
+|├────────────────────────────┤xt
+|│  Restore from git  Ctrl+G  │xt
+|│  Locked                    │xt
+|├────────────────────────────┤xt
+|│  Exit                 Esc  │xt
+|└────────────────────────────┘xt
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+--- styles ---
+|aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaacbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaacbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaacbbbbbbbbb
+|addddddddddddddddddddddddddddacbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaacbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaacbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaacbbbbbbbbb
+|bccccccccccccccccccccccccccccccbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #ffffff on #666666
+b = #cccccc on #333333
+c = #cccccc on #444444
+d = #aaaaaa on #666666

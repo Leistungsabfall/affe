@@ -1,0 +1,62 @@
+---
+source: crates/affe/src/app/menu_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt        ┌────────────────────────┐
+| 1   hello        │  Readme (F12)          │
+| 2   world        │  Changelog             │
+| 3                │  License               │
+|                  │ ·Third-party-licenses  │
+|                  │  About                 │
+|                  └────────────────────────┘
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+| Esc = Exit | F7 = Menu | F12 = Readme             1:1   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaabbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|ccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccc
+|dddaaeeeeeaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaabggggggggggggggggggggggggbcaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaccccccccccccccccccccccccccaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+a = #cccccc on #333333
+b = #ffffff on #666666
+c = #cccccc on #444444
+d = #444444 on #888888
+e = #66ff66 on #333333
+f = #cccccc on #888888
+g = #ffffff on #333333
+cursor = hidden

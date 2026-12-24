@@ -1,0 +1,53 @@
+[package]
+name = "affe"
+description = "affe - a full-fledged editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+igel = { path = "../igel" }
+bzip2.workspace = true
+crossterm.workspace = true
+lexopt.workspace = true
+memchr.workspace = true
+similar.workspace = true
+syntect.workspace = true
+two-face.workspace = true
+
+[build-dependencies]
+syntect = { workspace = true, features = ["yaml-load"] }
+two-face.workspace = true
+
+[dev-dependencies]
+# `yaml-load` lets a test build a syntax set without the table's syntaxes.
+syntect = { workspace = true, features = ["yaml-load"] }
+insta.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+libc.workspace = true
+
+[[bench]]
+name = "highlight"
+harness = false
+
+[[bench]]
+name = "find"
+harness = false
+
+[[bench]]
+name = "completion"
+harness = false
+
+[[bench]]
+name = "git"
+harness = false
+
+[[bench]]
+name = "chess"
+harness = false
+
+[[bench]]
+name = "gates"
+harness = false

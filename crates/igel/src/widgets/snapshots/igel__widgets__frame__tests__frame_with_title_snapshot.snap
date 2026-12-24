@@ -1,0 +1,15 @@
+---
+source: crates/igel/src/widgets/frame.rs
+expression: "framed(20, 4, \"Title\").snapshot()"
+---
+--- text ---
+|┌────| Title |─────┐
+|│inside            │
+|│                  │
+|└──────────────────┘
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaa
+a = #cccccc on #333333

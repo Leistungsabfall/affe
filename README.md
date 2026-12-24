@@ -1,8 +1,8 @@
 # affe - a full-fledged editor 🐵
 
-[![Unit Tests](https://github.com/Leistungsabfall/affe/actions/workflows/unit_tests.yml/badge.svg?branch=main)](https://github.com/Leistungsabfall/affe/actions/workflows/unit_tests.yml)
+[![Tests](https://github.com/Leistungsabfall/affe/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/Leistungsabfall/affe/actions/workflows/rust.yml)
 [![Release](https://img.shields.io/github/v/release/Leistungsabfall/affe?logo=task&logoColor=959DA5&label=Current%20Release&color=blue&labelColor=343B42&style=flat)](https://github.com/Leistungsabfall/affe/releases/latest)
-[![Requirements](https://img.shields.io/badge/Python-3.10%20or%20higher-yellow?logo=Python&logoColor=959DA5&labelColor=343B42&style=flat)](https://www.python.org/downloads)
+[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange?logo=rust&logoColor=959DA5&labelColor=343B42&style=flat)](https://www.rust-lang.org)
 [![Website](https://img.shields.io/badge/Website-https://affe.sh-lightgreen?logo=htmx&logoColor=959DA5&labelColor=343B42&style=flat)](https://affe.sh)
 
 ```text
@@ -57,57 +57,63 @@ Its goal is to be a user-friendly terminal-based editor.
 * 🔧 Inline git diff, git blame & git minimap (pretty useful)
 * 🔤 Text selection (using mouse or `Shift+Arrow Keys`)
 * ⌨️ Easy to remember keyboard shortcuts (`Esc` to exit, `Ctrl+C` to copy, `Ctrl+A` to select all, `Ctrl+S` to save)
-* 🖱️ Mouse support (scrolling, clicking, text selection)
+* 🖱️ Mouse support (scrolling, clicking, text selection, dragging the scrollbar)
 * 🔎 Find-and-replace functionality
 
 ## Quickstart
 
-Install the latest release from [affe.sh](https://affe.sh) or run `affe` from source:
+`affe` is a single prebuilt binary for Linux (x86_64 and aarch64) and macOS (Apple Silicon and Intel). Install the latest release
+with the one-liner from [affe.sh](https://affe.sh):
+
+```sh
+curl -fsSL https://affe.sh/install | sh
+```
+
+The installer puts the binary and its license files (`LICENSE`, `third-party-licenses.txt`) into `~/.affe` and adds that directory to the `PATH` of your shells.
+If `affe` is already installed, `affe --update` updates it to the latest release.
 
 **Prerequisites:**
 
 * **OS:** Linux or macOS
-* **Python** 3.10 or higher
 * **Packages:**
   * `git` (for git integration features)
   * `xclip` (X11) or `wl-clipboard` (Wayland) (optional, for non-headless Linux systems to use the system clipboard)
 
+The installer needs `curl` and `tar`.
+
+**Run from source** (needs a [Rust toolchain](https://rustup.rs); the exact version is pinned in `rust-toolchain.toml` and installed by `rustup` automatically):
+
 ```sh
 git clone https://github.com/Leistungsabfall/affe.git
 cd affe
-python3.14 -m venv env # Replace python3.14 with your python version
-. env/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+cargo build --release -p affe
+```
+
+To run all tests of the workspace (`--no-fail-fast` keeps going when a test binary fails, so every test runs and all failures are listed at the end):
+
+```sh
+cargo test --workspace --no-fail-fast
 ```
 
 Then, to start `affe`, run:
 
 ```sh
-python src/main.py
+target/release/affe <file>
 ```
 
-To make `affe` available as a command, run:
+Command line options:
 
-```sh
-./scripts/install.sh ~/.affe
-cd ~/.affe
-python3.14 -m venv env # Replace python3.14 with your python version
-. env/bin/activate
-python -m pip install --upgrade pip
-pip install -r res/requirements.txt
-deactivate
-```
+| Option          | Function                                                         |
+|-----------------|------------------------------------------------------------------|
+| `--print`       | Print the syntax highlighted file to the terminal and exit       |
+| `--update`      | Update to the latest release                                     |
+| `-v, --version` | Display the version and exit                                     |
+| `--headless`    | Skip the check for the clipboard tools (Linux)                   |
+| `-h, --help`    | Display the help and exit                                        |
 
-Then, add the following line to your shell profile file (e.g. `~/.profile` or `~/.zprofile`):
-
-```sh
-export PATH="$PATH:$HOME/.affe"
-```
-
-After that, restart your terminal or run the above export command.
-
-You can now start `affe` by simply running `affe` in the terminal.
+To make `affe` available as a command when running from source, copy `target/release/affe` to a directory in your `PATH`
+(the installer uses `~/.affe` and adds it to your shell profile files, e.g. `~/.profile` or `~/.zprofile`:
+`export PATH="$PATH:$HOME/.affe"`). After a restart of your terminal you can start `affe` by simply running `affe`.
 
 To use `affe` with `sudo`, create a symlink:
 
@@ -149,21 +155,24 @@ So you may already know most of them from Notepad++ or your favorite IDE.
 
 ### Advanced
 
-| Key Combination   | Function                            |
-|-------------------|-------------------------------------|
-| `Ctrl+Space`      | Open Auto-Completion                |
-| `Ctrl+K`          | Comment/Uncomment                   |
-| `Tab/Shift+Tab`   | Indent/Un-indent selected lines     |
-| `Ctrl+Left/Right` | Jump to previous/next word          |
-| `Ctrl+Up/Down`    | Move line(s) up/down                |
-| `Shift+Arrow Key` | Select text                         |
-| `Ctrl+W`          | Select word under cursor            |
-| `Ctrl+N`          | Jump to beginning of next line      |
-| `Ctrl+T`          | Toggle upper/lower case             |
-| `Ctrl+G`          | Reset file to version stored in git |
-| `Ctrl+B`          | Toggle inline git blame view        |
-| `F7`              | Open menu                           |
-| `F12`             | Show readme document                |
+| Key Combination    | Function                            |
+|--------------------|-------------------------------------|
+| `Ctrl+Space`       | Open Auto-Completion                |
+| `Ctrl+K`, `Ctrl+/` | Comment/Uncomment                   |
+| `Tab/Shift+Tab`    | Indent/Un-indent selected lines     |
+| `Ctrl+Left/Right`  | Jump to previous/next word          |
+| `Ctrl+Up/Down`     | Move line(s) up/down                |
+| `Shift+Arrow Key`  | Select text                         |
+| `Home/End`         | Jump to start/end of line           |
+| `Ctrl+Home/End`    | Jump to start/end of file           |
+| `PageUp/PageDown`  | Scroll one page up/down             |
+| `Ctrl+W`           | Select word under cursor            |
+| `Ctrl+N`           | Jump to beginning of next line      |
+| `Ctrl+T`           | Toggle upper/lower case             |
+| `Ctrl+G`           | Reset file to version stored in git |
+| `Ctrl+B`           | Toggle inline git blame view        |
+| `F7`               | Open menu                           |
+| `F12`              | Show readme document                |
 
 ## FAQ
 
@@ -190,8 +199,9 @@ So you may already know most of them from Notepad++ or your favorite IDE.
     And keyboard shortcuts are designed to be intuitive.
 
 * Which programming languages are supported for syntax highlighting?
-  * `affe` uses the [pygments](https://pygments.org/) library for syntax highlighting.
-    This means that all languages and file formats supported by pygments (currently **~600**) are also supported by affe.
+  * `affe` uses the syntax definitions of [bat](https://github.com/sharkdp/bat) (through [syntect](https://github.com/trishume/syntect) and the [two-face](https://github.com/CosmicHorrorDev/two-face) crate).
+    That is about **200** languages and file formats (more than **600** file extensions), including many files without an extension such as `Dockerfile` or `Makefile`.
+    The language is chosen by file name, extension and the first line of the file (shebang), not by guessing from the content.
 
 * What are those blue lines right next to the scrollbar?
   * This is the git minimap. It indicates modified lines throughout the whole file. Pretty neat, huh?
@@ -224,23 +234,6 @@ So you may already know most of them from Notepad++ or your favorite IDE.
 * Why do I see weird `?` characters all over the place?
   * Enable `UTF-8` support by running the following command in the terminal: `export LC_ALL=C.UTF-8`
 
-## Known Limitations
-
-`affe` is primarily developed and tested on Ubuntu.
-Some features may not work as expected on other systems.
-
-`affe` uses the awesome [python-prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit) library, which offers great customizability at the cost of performance.
-On very large files (e.g. > 10,000 lines) some operations may feel sluggish.
-Also, startup time may be longer than expected.
-This performance impact is especially noticeable when trying to run `affe` (please don't) on low-end hardware (e.g. Raspberry Pi).
-
-CPU usage is generally higher than one might expect for a terminal-based editor.
-This is mainly due to the usage of python-prompt-toolkit, but also caused by the convenience features that run continuously in the background:
-
-* Update syntax highlighting
-* Check for external file modifications
-* Update git inline diff and minimap
-
 ## Bonus
 
 Congratulations! You have reached the end of this readme.
@@ -248,4 +241,4 @@ Congratulations! You have reached the end of this readme.
 Here are two Easter eggs for you:
 
 * Run `affe chess.py` to play a game of chess against the [sunfish](https://github.com/thomasahle/sunfish) engine.
-* Run `affe <file>.paint` to open a simple painting application.
+* Run `affe <file>.paint` to open a simple painting application. (Paint files of the old Python version are imported if possible.)

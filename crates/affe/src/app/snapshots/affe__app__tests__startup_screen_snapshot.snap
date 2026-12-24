@@ -1,0 +1,30 @@
+---
+source: crates/affe/src/app/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt
+| 1   hello
+| 2   wörld 🐵
+| 3
+|
+|
+|
+| Esc = Exit | F7 = Menu | F12 = Readme             1:1   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|cccaadddddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeb
+|bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeb
+|bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeb
+|bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeb
+|bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeb
+|bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #444444 on #888888
+d = #66ff66 on #333333
+e = #cccccc on #888888
+cursor = 5,2

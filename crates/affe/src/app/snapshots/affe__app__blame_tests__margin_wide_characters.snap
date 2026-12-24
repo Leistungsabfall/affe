@@ -1,0 +1,29 @@
+---
+source: crates/affe/src/app/blame_tests.rs
+expression: h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt
+|a1b2c3d 2023-11-14   1   one
+|a1b2c3d 2023-11-14 M 2   two
+|                     3
+|
+|
+| Esc = Exit | F7 = Menu |      1:1   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|ccccccccccccccccccccdddaaeeeaaaaaaaaaafb
+|ccccccccccccccccccccbbbaaaaaaaaaaaaaaafb
+|aaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaaaaaafb
+|aaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaaaaaafb
+|aaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaaaaaafb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #000000 on #a1b2c3
+d = #444444 on #888888
+e = #66ff66 on #333333
+f = #cccccc on #888888
+cursor = 25,2

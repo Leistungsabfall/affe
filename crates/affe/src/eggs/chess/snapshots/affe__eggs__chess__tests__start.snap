@@ -1,0 +1,78 @@
+---
+source: crates/affe/src/eggs/chess/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| chess.py                                                      [ ] Easy mode    Close [x]
+|
+|
+| 8     ♜      ♞      ♝      ♛      ♚      ♝      ♞      ♜
+|
+|
+| 7     ♟      ♟      ♟      ♟      ♟      ♟      ♟      ♟
+|
+|
+| 6
+|
+|
+| 5
+|
+|
+| 4
+|
+|
+| 3
+|
+|
+| 2     ♟      ♟      ♟      ♟      ♟      ♟      ♟      ♟
+|
+|
+| 1     ♜      ♞      ♝      ♛      ♚      ♝      ♞      ♜
+|
+|
+|       A      B      C      D      E      F      G      H
+|
+|
+| Esc = Exit | Mouse click/drag = Move piece
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbaabbbbbbbbbbb
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|ccccdddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeecccccccccccccccccccccccccccccc
+|ccccdddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeecccccccccccccccccccccccccccccc
+|ccccdddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeecccccccccccccccccccccccccccccc
+|cccceeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddcccccccccccccccccccccccccccccc
+|cccceeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddcccccccccccccccccccccccccccccc
+|cccceeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|cccchhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiicccccccccccccccccccccccccccccc
+|cccchhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiicccccccccccccccccccccccccccccc
+|cccchhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiicccccccccccccccccccccccccccccc
+|cccciiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhcccccccccccccccccccccccccccccc
+|cccciiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhcccccccccccccccccccccccccccccc
+|cccciiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhcccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a = #cccccc on #444444
+b = #cccccc on #666666 bold
+c = #cccccc on #333333
+d = #000000 on #aaaaaa
+e = #000000 on #888888
+f = #cccccc on #aaaaaa
+g = #cccccc on #888888
+h = #ffffff on #aaaaaa
+i = #ffffff on #888888
+cursor = hidden

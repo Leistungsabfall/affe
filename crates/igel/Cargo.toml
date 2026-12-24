@@ -1,0 +1,18 @@
+[package]
+name = "igel"
+description = "igel (instant graphical elements library): a small, fast terminal UI library built on crossterm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+crossterm.workspace = true
+ropey.workspace = true
+smol_str.workspace = true
+unicode-segmentation.workspace = true
+unicode-width.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+insta.workspace = true

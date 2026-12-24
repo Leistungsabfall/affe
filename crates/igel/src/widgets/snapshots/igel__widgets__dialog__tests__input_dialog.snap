@@ -1,0 +1,36 @@
+---
+source: crates/igel/src/widgets/dialog.rs
+expression: h.snapshot()
+---
+--- text ---
+|[ ]base
+|the base layer text goes here
+|the base lay┌───| Name |───┐e
+|the base lay│              │e
+|the base lay│ abc          │e
+|the base lay│              │e
+|the base lay│<OK> <Cancel> │e
+|the base lay│              │e
+|the base lay└──────────────┘e
+|the base layer text goes here
+|the base layer text goes here
+|the base layer text goes here
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaabbbbbccccccbbbbbaaaaaaaaaaaa
+|aaaaaaaaaaaabbbbbbbbbbbbbbbbdaaaaaaaaaaa
+|aaaaaaaaaaaabbeeeeeeeeeeeebbdaaaaaaaaaaa
+|aaaaaaaaaaaabbbbbbbbbbbbbbbbdaaaaaaaaaaa
+|aaaaaaaaaaaabbbbbbbbbbbbbbbbdaaaaaaaaaaa
+|aaaaaaaaaaaabbbbbbbbbbbbbbbbdaaaaaaaaaaa
+|aaaaaaaaaaaabbbbbbbbbbbbbbbbdaaaaaaaaaaa
+|aaaaaaaaaaaaaddddddddddddddddaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a = #cccccc on #333333
+b = #ffffff on #777777
+c = #ffffff on #777777 bold
+d = #cccccc on #444444
+e = #ffffff on #333333
+cursor = 16,4

@@ -1,0 +1,11 @@
+---
+source: crates/igel/src/widgets/checkbox.rs
+expression: h.snapshot()
+---
+--- text ---
+|[*]Match Case
+|
+--- styles ---
+|aaaaaaaaaaaaa
+a = #ffffff on #333333
+cursor = 1,0

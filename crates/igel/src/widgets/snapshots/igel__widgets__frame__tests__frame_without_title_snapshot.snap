@@ -1,0 +1,13 @@
+---
+source: crates/igel/src/widgets/frame.rs
+expression: "framed(12, 3, \"\").snapshot()"
+---
+--- text ---
+|┌──────────┐
+|│inside    │
+|└──────────┘
+--- styles ---
+|aaaaaaaaaaaa
+|aaaaaaaaaaaa
+|aaaaaaaaaaaa
+a = #cccccc on #333333

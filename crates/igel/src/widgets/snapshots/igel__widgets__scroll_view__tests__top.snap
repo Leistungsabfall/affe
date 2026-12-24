@@ -1,0 +1,19 @@
+---
+source: crates/igel/src/widgets/scroll_view.rs
+expression: h.snapshot()
+---
+--- text ---
+|line 1
+|line 2
+|line 3
+|line 4
+|line 5
+--- styles ---
+|aaaaaaaaaaaaab
+|aaaaaaaaaaaaab
+|aaaaaaaaaaaaac
+|aaaaaaaaaaaaac
+|aaaaaaaaaaaaac
+a = #cccccc on #333333
+b = #cccccc on #888888
+c = #cccccc on #444444

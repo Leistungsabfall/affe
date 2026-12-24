@@ -1,0 +1,11 @@
+---
+source: crates/igel/src/widgets/line_input.rs
+expression: h.snapshot()
+---
+--- text ---
+|d世界ef
+|
+--- styles ---
+|aaaaaaaa
+a = #cccccc on #333333
+cursor = 7,0

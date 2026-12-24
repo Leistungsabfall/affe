@@ -1,0 +1,13 @@
+---
+source: crates/affe/src/app/menu_tests.rs
+expression: "rows.join(\"\\n\")"
+---
+┌──────────────────────────────────| Readme |──────────────────────────────────┐
+│┌────────────────────────────────────────────────────────────────────────────┐│
+││                                                                            ││
+││    Congratulations, you made it to the help page!                          ││
+││    You can scroll through this document using the page up/page down keys o ││
+││r the mouse wheel.                                                          ││
+││    Press Esc to close this dialog.                                         ││
+││                                                                            ││
+││===========                                                                 ││

@@ -1,0 +1,62 @@
+---
+source: crates/affe/src/app/menu_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes┌───────────────────────────────────┐
+| 1   h│  Undo                (Ctrl+Z)     │
+| 2   w│  Redo                (Ctrl+Y)     │
+| 3    ├───────────────────────────────────┤
+|      │  Cut                 (Ctrl+X)     │
+|      │  Copy                (Ctrl+C)     │
+|      │  Paste               (Ctrl+V)     │
+|      │ ·Select All          (Ctrl+A)     │
+|      ├───────────────────────────────────┤
+|      │  Find                (Ctrl+F)     │
+|      │  Replace             (Ctrl+R)     │
+|      ├───────────────────────────────────┤
+|      │  Comment/Uncomment   (Ctrl+K)     │
+|      │  Select current word (Ctrl+W)     │
+|      │  Jump to new line    (Ctrl+N)     │
+|      │  Toggle case         (Ctrl+T)     │
+|      ├───────────────────────────────────┤
+|      │  Move selection up   (Ctrl+Up)    │
+|      │  Move selection down (Ctrl+Down)  │
+|      └───────────────────────────────────┘
+|
+|
+| Esc = Exit | F7 = Menu | F12 = Readme             1:1   🐵
+--- styles ---
+|aaaaaabbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|ccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccc
+|dddaaebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabgggggggggggggggggggggggggggggggggggbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaafc
+|cccaaaacccccccccccccccccccccccccccccccccccccaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+a = #cccccc on #333333
+b = #ffffff on #666666
+c = #cccccc on #444444
+d = #444444 on #888888
+e = #66ff66 on #333333
+f = #cccccc on #888888
+g = #ffffff on #333333
+cursor = hidden

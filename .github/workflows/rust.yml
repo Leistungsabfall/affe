@@ -1,0 +1,74 @@
+name: Rust
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      # The toolchain (and its rustfmt/clippy components) is pinned in rust-toolchain.toml;
+      # rustup installs it automatically on first use of cargo.
+      - name: Install pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Cache cargo registry and build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', '**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: cargo fmt
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --workspace
+
+      # Performance gates (Requirement 8): strict in a release build, with generous allowances for
+      # shared runners. The documented targets are 50 ms to the first frame and 5 ms per keystroke;
+      # see docs/performance.md. AFFE_PERF_FACTOR multiplies the latency targets of
+      # tests/perf_gates.rs, AFFE_STARTUP_BUDGET_MS is the startup budget of tests/startup.rs.
+      - name: performance gates (release)
+        env:
+          AFFE_STARTUP_BUDGET_MS: '500'
+          AFFE_PERF_FACTOR: '4'
+        run: cargo test --release -p affe --test perf_gates --test startup --test idle_cpu -- --nocapture
+
+      # The installer, against a local fake release (no network).
+      - name: installer tests
+        run: |
+          sh -n install
+          sh -n scripts/test_install.sh
+          sh -n scripts/package_release.sh
+          sh scripts/test_install.sh
+
+      # The benchmarks must keep compiling; running them is not part of CI.
+      - name: cargo bench --no-run
+        continue-on-error: true
+        run: cargo bench -p affe --no-run

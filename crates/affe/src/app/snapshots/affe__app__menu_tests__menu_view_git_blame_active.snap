@@ -1,0 +1,29 @@
+---
+source: crates/affe/src/app/menu_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt  ┌──────────────────────────┐
+| 1   hello  │  [*] git blame (Ctrl+B)  │
+| 2          └──────────────────────────┘
+|
+|
+|
+| Esc = Exit | F7 = Menu | F12 = Readme             1:1   🐵
+--- styles ---
+|aaaaaaaaaaaabbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|ccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccc
+|dddaaeeeeeaabbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbcaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaccccccccccccccccccccccccccccaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+a = #cccccc on #333333
+b = #ffffff on #666666
+c = #cccccc on #444444
+d = #444444 on #888888
+e = #66ff66 on #333333
+f = #cccccc on #888888
+cursor = hidden

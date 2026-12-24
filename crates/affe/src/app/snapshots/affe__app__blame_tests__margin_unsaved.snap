@@ -1,0 +1,31 @@
+---
+source: crates/affe/src/app/blame_tests.rs
+expression: h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt*
+|Save to refresh git blame info...   1   xalpha
+|Save to refresh git blame info...   2   beta
+|Save to refresh git blame info...   3   gamma
+|Save to refresh git blame info...   4   delta
+|Save to refresh git blame info...   5
+|
+| Esc = Exit | F7 = Menu | F12 = Readme                       1:2   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|cccccccccccccccccccccccccccccccccccdddaaeeeeeeaaaaaaaaaaaaaaaaaaaaaafb
+|cccccccccccccccccccccccccccccccccccbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafb
+|cccccccccccccccccccccccccccccccccccbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafb
+|cccccccccccccccccccccccccccccccccccbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafb
+|cccccccccccccccccccccccccccccccccccbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #cccccc on #333333 reverse
+d = #444444 on #888888
+e = #66ff66 on #333333
+f = #cccccc on #888888
+cursor = 41,2

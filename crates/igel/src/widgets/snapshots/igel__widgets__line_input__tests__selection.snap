@@ -1,0 +1,12 @@
+---
+source: crates/igel/src/widgets/line_input.rs
+expression: h.snapshot()
+---
+--- text ---
+|hello world
+|
+--- styles ---
+|aaabbbbbbbbb
+a = #000000 on #aaaaaa reverse
+b = #000000 on #aaaaaa
+cursor = 3,0

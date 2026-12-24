@@ -1,0 +1,14 @@
+---
+source: crates/affe/src/app/blame_tests.rs
+expression: "f.h.lines()[2..].join(\"\\n\")"
+---
+ 1   x                   ┌───────| Error getting git blame info |────────┐
+ 2                       │                                               │
+                         │ This file does not seem to be tracked by git. │
+                         │                                               │
+                         │                    <Close>                    │
+                         │                                               │
+                         └───────────────────────────────────────────────┘
+
+
+ Esc = Exit | F7 = Menu | F12 = Readme                                                     1:1   🐵

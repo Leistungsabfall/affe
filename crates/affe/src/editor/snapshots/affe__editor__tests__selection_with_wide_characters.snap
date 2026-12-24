@@ -1,0 +1,23 @@
+---
+source: crates/affe/src/editor/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| 1   ab世界cd
+| ↳   🐵e↲
+| 2   xyz
+|
+--- styles ---
+|aaabbbcccccccda
+|eeebbcccfbbbbda
+|gggbbhhhbbbbbda
+|aaabbbbbbbbbbda
+a = #cccccc on #444444
+b = #cccccc on #333333
+c = #cccccc on #333333 reverse
+d = #cccccc on #888888
+e = #cccccc on #444444 bold
+f = #cccccc on #333333 bold reverse
+g = #444444 on #888888
+h = #66ff66 on #333333 reverse
+cursor = 8,2

@@ -1,0 +1,11 @@
+---
+source: crates/igel/src/widgets/button.rs
+expression: h.snapshot()
+---
+--- text ---
+|<OK><Other>
+--- styles ---
+|aaaabbbbbbb
+a = #ffffff on #333333
+b = #cccccc on #333333
+cursor = 1,0

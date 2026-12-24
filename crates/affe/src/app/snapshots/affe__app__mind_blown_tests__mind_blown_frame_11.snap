@@ -1,0 +1,48 @@
+---
+source: crates/affe/src/app/mind_blown_tests.rs
+expression: f.screen()
+---
+ File  Edit  View  Help
+ notes.txt
+ 1   foo foo
+ 2
+
+
+          ┌───────────────────────| !!! Error: Mind = Blown !!! |────────────────────────┐
+          │                                                                              │
+          │                                                                              │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHHHHHHHHHHHHHH HHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHHHHHH HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHHHHH HHHHHHH HHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.HHHHH HHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH. HH   HH H HHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHH   o ooooo : HHH .HHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH .oooooooooo   .. HHHHHHHHH HHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHH  HHHH  ooooooooooooo:  HHH H HHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHH ...oooooooooooooo  . . HHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHH  oooooooooooooo.ooo  HH HHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHH HHHHH .H H:.ooooooooooooo!o!:.: :HH.HHH  H HHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH ooooooooooooooo:  . HHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHH H. ..oooo!oo:ooo.  ..: HHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHH .  HHH   !.o::.ooo.o. .  HHH H.HHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHH HHHHHHHHH HH   H  . .  :  H :.HHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHH HHHHHHHHHHH H HH  :   .   H   H .HHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHH H HHHHH.HHH HHH HH HHHH HHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHHHH HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH HHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │ HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH │
+          │                                                                              │
+          │                                                                              │
+          │                                   <Close>                                    │
+          │                                                                              │
+┌─────────└──────────────────────────────────────────────────────────────────────────────┘─────────┐
+│Find:    foo                                     <Up (F2)> <Down (F3)> [*]Match Case <Close (Esc)>│
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│Replace: foo                                                     <Replace (F4)> <Replace All (F5)>│
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Esc = Exit | F7 = Menu | F12 = Readme                                  (match 1 of 2)     1:1   🐵

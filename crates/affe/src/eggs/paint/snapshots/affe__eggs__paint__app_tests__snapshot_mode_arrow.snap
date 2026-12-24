@@ -1,0 +1,55 @@
+---
+source: crates/affe/src/eggs/paint/app_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| art.paint                                                                                                    Close [x]
+|
+| [ ] Draw Block    [ ] Fill Area    [ ] Draw Line    [x] Draw Arrow    [ ] Draw Rectangle    [ ] Text
+|▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+|█  ██  ██  ██  ██  ██  ██  ██  ██  ██  ██  ██  █
+|▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+|
+|
+|
+|
+|
+|
+|
+|
+|
+| Esc = Exit | Ctrl+S = Save | Ctrl+A = Export to ASCII | Scroll = Undo
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbb
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|bbbbbbbbbbbbbbbbccbbbbbbbbbbbbbbbccbbbbbbbbbbbbbbbccbbbbbbbbbbbbbbbbccbbbbbbbbbbbbbbbbbbbbccbbbbbbbbbbcccccccccccccccccc
+|ddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|daadeffeeggeehheeiieejjeekkeelleemmeenneeooeeppecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|ddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a = on #333333
+b = on #666666 bold
+c = on #444444
+d = #666666 on #444444
+e = #444444 on #444444
+f = on #888888
+g = on #ffffff
+h = on #884400
+i = on #cc0000
+j = on #ff8800
+k = on #ffcc00
+l = on #00cc00
+m = on #0088cc
+n = on #0000cc
+o = on #cc00cc
+p = on #880088
+cursor = hidden

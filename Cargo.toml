@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = ["crates/igel", "crates/affe"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Leistungsabfall/affe"
+
+# All third-party dependencies are pinned to exact versions ("=x.y.z").
+[workspace.dependencies]
+lexopt = "=0.3.2"
+# Line diff of the git diff marks (`affe::git::diff`); no features: only `capture_diff_slices` is used.
+similar = { version = "=3.3.0", default-features = false, features = ["std"] }
+unicode-segmentation = "=1.14.0"
+unicode-width = "=0.2.3"
+# Literal substring search (`memmem`) of the find toolbar, see `affe::find`.
+memchr = "=2.8.4"
+crossterm = { version = "=0.29.0", default-features = false, features = ["events", "bracketed-paste"] }
+smol_str = { version = "=0.3.7", default-features = false }
+proptest = "=1.12.0"
+# Snapshot tests (igel widgets). Snapshots are generated with INSTA_UPDATE=always; no cargo-insta needed.
+insta = "=1.49.0"
+# Only LF is a line break (no `unicode_lines`/`cr_lines`): the buffer is LF-normalised and lines must
+# match `text.split('\n')`.
+ropey = { version = "=1.6.1", default-features = false, features = ["simd"] }
+# Syntax highlighting (bat's syntax and theme sets). `parsing` brings dump loading/creation; the regex
+# engine is Oniguruma (`regex-onig`, Requirement 1.4). The `build.rs` of `affe` additionally needs
+# `yaml-load` to read the vendored `.sublime-syntax` files.
+syntect = { version = "=5.3.0", default-features = false, features = ["parsing", "regex-onig"] }
+# two-face 0.5.3+bat-0.27.0 (bat v0.27.0 syntaxes and themes); cargo ignores the build metadata part.
+two-face = { version = "=0.5.3", default-features = false, features = ["syntect-onig"] }
+# Benchmarks (keystroke latency, incremental highlighting). Without the default features: no plots, no rayon.
+criterion = { version = "=0.8.2", default-features = false, features = ["cargo_bench_support"] }
+# Paint files: bzip2 container. The default feature is the pure-Rust backend (`libbz2-rs-sys`): no C build.
+bzip2 = "=0.6.1"
+# Pseudo-terminals (`openpty`) for the startup and idle-CPU tests; dev-dependency of `affe` only.
+libc = "=0.2.191"

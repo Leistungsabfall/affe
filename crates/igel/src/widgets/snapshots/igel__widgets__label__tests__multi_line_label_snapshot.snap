@@ -1,0 +1,15 @@
+---
+source: crates/igel/src/widgets/label.rs
+expression: h.snapshot()
+---
+--- text ---
+|Hello
+|wörld 世界
+|
+|
+--- styles ---
+|aaaaaaaaaaaaaa
+|aaaaaaaaaaaaaa
+|aaaaaaaaaaaaaa
+|aaaaaaaaaaaaaa
+a = #cccccc on #333333

@@ -1,0 +1,36 @@
+---
+source: crates/affe/src/app/tests.rs
+expression: h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt*
+| 1  ┌────────────| Unsaved changes in 'notes.txt' |─────────────┐
+| 2  │                                                           │
+|    │ Unsaved changes will get lost if you exit without saving. │
+|    │                                                           │
+|    │       <Go back> <Save & Exit> <Exit without saving>       │
+|    │                                                           │
+|    └───────────────────────────────────────────────────────────┘
+|
+| Esc = Exit | F7 = Menu | F12 = Readme                       1:2   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|cccaddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddddddddddddaaafb
+|bbbadddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddbaafb
+|bbbadddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddbaafb
+|bbbadddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddbaafb
+|bbbaddddddddgggggggggddddddddddddddddddddddddddddddddddddddddddddbaafb
+|bbbadddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddbaafb
+|bbbadddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddbaafb
+|bbbaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaafb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #444444 on #888888
+d = #ffffff on #777777
+e = #ffffff on #777777 bold
+f = #cccccc on #888888
+g = #ffffff on #333333
+cursor = 13,6

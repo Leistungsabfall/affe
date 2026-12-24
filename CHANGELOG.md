@@ -1,8 +1,24 @@
 # Changelog
 
-## dev
+## 2.0.0 - unreleased
 
+`affe` is now written in Rust. The Python implementation is gone.
+
+* Update from any older release with `affe --update` (or run `curl -fsSL https://affe.sh/install | sh`).
+  The old Python installation in `~/.affe` is replaced.
+* Huge performance improvements
+* Syntax highlighting: replaced `pygments` with `bat`
+* Scrollbars can be dragged with the mouse, in the editor, the help dialogs and the completion popup (clicking the track jumps there)
 * Fix scrollbar behavior on files containing wrapped lines
+* Toggling comments in `.php` files no longer appends a stray `*/`
+* `Ctrl+/` is detected by proper key events (no more accidental comment toggling by other key sequences)
+* `Ctrl+C` on the last line of a file without a trailing newline no longer changes the text
+* Replace All inserts the replacement literally (backslashes are not interpreted)
+* Toggling comments checks each selected line after its own indentation; blank lines are ignored
+* Toggling comments in Markdown files uses `<!-- -->`
+* New comment prefixes for more file types (e.g. `//` for `.scss`, `.less`, `.sass` and `.sql` uses `--`)
+* Chess: stricter move legality
+* `Esc` closes dialogs, menus, completion and toolbars step by step before it exits
 
 ## 1.1.6 - 2026-10-22
 

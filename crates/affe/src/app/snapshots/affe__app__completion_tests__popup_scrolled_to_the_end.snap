@@ -1,0 +1,65 @@
+---
+source: crates/affe/src/app/completion_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt*
+| 1   item00 item01 item02 item03 item0
+| ↳   4 item05 item06 item07 item08 ite
+| ↳   m09 item10 item11 item12 item13 i
+| ↳   tem14 item15 item16 item17 item18
+| ↳    item19 item20 item21 item22 item
+| ↳   23·
+| 2   item23
+|            item08
+|            item09
+|            item10
+|            item11
+|            item12
+|            item13
+|            item14
+|            item15
+|            item16
+|            item17
+|            item18
+|            item19
+|            item20
+|            item21
+|            item22
+| Esc = Exit item23  enu |      2:7   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|dddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|dddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|dddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|dddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|dddaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|fffaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggbaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggbaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggbaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggbaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggbaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaaaaggggggggcaaaaaaaaaaaaaaaaaacb
+|bbbbbbbbbbbhhhhhhhhcbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #cccccc on #888888
+d = #cccccc on #444444 bold
+e = #777777 on #333333
+f = #444444 on #888888
+g = #ffffff on #008888
+h = #000000 on #00aaaa
+cursor = 11,8

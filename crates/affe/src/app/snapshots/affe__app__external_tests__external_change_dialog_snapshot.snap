@@ -1,0 +1,37 @@
+---
+source: crates/affe/src/app/external_tests.rs
+expression: h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt*
+| 1   abc  ┌──| File content of 'notes.txt' has changed |───┐
+| 2        │                                                │
+|          │ The file on disk has been externally modified. │
+|          │                                                │
+|          │          <Ignore> <Reload from disk>           │
+|          │                                                │
+|          └────────────────────────────────────────────────┘
+|
+| Esc = Exit | F7 = Menu | F12 = Readme                       1:1   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|cccaadddaaeeeefffffffffffffffffffffffffffffffffffffffffeeeeeaaaaaaaagb
+|bbbaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebaaaaaaagb
+|bbbaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebaaaaaaagb
+|bbbaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebaaaaaaagb
+|bbbaaaaaaaeeeeeeeeeeehhhhhhhheeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebaaaaaaagb
+|bbbaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebaaaaaaagb
+|bbbaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebaaaaaaagb
+|bbbaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaagb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #444444 on #888888
+d = #66ff66 on #333333
+e = #ffffff on #777777
+f = #ffffff on #777777 bold
+g = #cccccc on #888888
+h = #ffffff on #333333
+cursor = 22,6

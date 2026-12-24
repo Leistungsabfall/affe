@@ -1,0 +1,28 @@
+---
+source: crates/affe/src/app/completion_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Help
+| notes.txt*
+| 1   o   foobar
+| 2   b   food
+| 3   c   Foo2
+| 4   d   bar_foo
+| 5   foo
+| Esc = Exit | F7     5:4   🐵
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|bbbaaaaacccccccccaaaaaaaaaaadb
+|bbbaaaaacccccccccaaaaaaaaaaadb
+|bbbaaaaacccccccccaaaaaaaaaaadb
+|bbbaaaaacccccccccaaaaaaaaaaadb
+|eeeaaaaaaaaaaaaaaaaaaaaaaaaadb
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+a = #cccccc on #333333
+b = #cccccc on #444444
+c = #ffffff on #008888
+d = #cccccc on #888888
+e = #444444 on #888888
+cursor = 8,6

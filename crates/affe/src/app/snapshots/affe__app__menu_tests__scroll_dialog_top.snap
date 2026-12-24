@@ -1,0 +1,36 @@
+---
+source: crates/affe/src/app/menu_tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+|┌──────────────| Sample |──────────────┐
+|│┌────────────────────────────────────┐│
+|││line 1                              ││
+|││line 2                              ││
+|││line 3                              ││
+|││line 4                              ││
+|││line 5                              ││
+|││line 6                              ││
+|││line 7                              ││
+|││              <Close>               ││
+|│└────────────────────────────────────┘│
+|└──────────────────────────────────────┘
+--- styles ---
+|aaaaaaaaaaaaaaaabbbbbbbbaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aacccccccccccccccccccccccccccccccccccdaa
+|aaccccccccccccccccccccccccccccccccccceaa
+|aaccccccccccccccccccccccccccccccccccceaa
+|aaccccccccccccccccccccccccccccccccccceaa
+|aaccccccccccccccccccccccccccccccccccceaa
+|aaccccccccccccccccccccccccccccccccccceaa
+|aaccccccccccccccccccccccccccccccccccceaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a = #ffffff on #777777
+b = #ffffff on #777777 bold
+c = #ffffff on #333333
+d = #ffffff on #888888
+e = #ffffff on #444444
+cursor = hidden

@@ -1,0 +1,16 @@
+---
+source: crates/igel/src/widgets/scroll_view.rs
+expression: h.snapshot()
+---
+--- text ---
+|# Title
+|some 世界 t
+|ext
+--- styles ---
+|aaaaaaabbbbc
+|bbbbbddddbbc
+|bbbbbbbbbbbc
+a = #ff8800 on #333333 bold
+b = #cccccc on #333333
+c = #cccccc on #888888
+d = #cccccc on #333333 underline

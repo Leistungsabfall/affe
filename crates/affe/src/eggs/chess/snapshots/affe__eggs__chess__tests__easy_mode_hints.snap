@@ -1,0 +1,78 @@
+---
+source: crates/affe/src/eggs/chess/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| chess.py                                                      [x] Easy mode    Close [x]
+|
+|                                                                 [x] Show Hints
+| 8     ♜      ♞      ♝      ♛      ♚      ♝      ♞      ♜
+|                                                                1. E2 -> E3
+|                                                                2. D1 -> H5
+| 7     ♟      ♟      ♟      ♟      ♟      ♟      ♟      ♟       3. G1 -> H3
+|                                                                4. H3 -> G5
+|                                                                5. H5 -> F7
+| 6
+|
+|
+| 5
+|
+|
+| 4
+|
+|
+| 3
+|
+|
+| 2     ♟      ♟      ♟      ♟      ♟      ♟      ♟      ♟
+|
+|
+| 1     ♜      ♞      ♝      ♛      ♚      ♝      ♞      ♜
+|
+|
+|       A      B      C      D      E      F      G      H
+|
+|
+| Esc = Exit | Mouse click/drag = Move piece
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbaabbbbbbbbbbb
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|ccccdddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeeccccbbbbbbbbbbbbbbbbcccccccccc
+|ccccdddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeecccccccccccccccccccccccccccccc
+|ccccdddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeecccccccccccccccccccccccccccccc
+|cccceeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddcccccccccccccccccccccccccccccc
+|cccceeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddcccccccccccccccccccccccccccccc
+|cccceeeeeeedddddddeeeeeeedddddddeeeeeeedddddddeeeeeeedddddddcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccfffffffgggggggfffffffgggggggfffffffgggggggfffffffgggggggcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|ccccgggggggfffffffgggggggfffffffgggggggfffffffgggggggfffffffcccccccccccccccccccccccccccccc
+|cccchhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiicccccccccccccccccccccccccccccc
+|cccchhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiicccccccccccccccccccccccccccccc
+|cccchhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiicccccccccccccccccccccccccccccc
+|cccciiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhcccccccccccccccccccccccccccccc
+|cccciiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhcccccccccccccccccccccccccccccc
+|cccciiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhiiiiiiihhhhhhhcccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a = #cccccc on #444444
+b = #cccccc on #666666 bold
+c = #cccccc on #333333
+d = #000000 on #aaaaaa
+e = #000000 on #888888
+f = #cccccc on #aaaaaa
+g = #cccccc on #888888
+h = #ffffff on #aaaaaa
+i = #ffffff on #888888
+cursor = hidden

@@ -1,15 +1,20 @@
 .idea/
 
-env/
 dist/
 
+# Leftovers of the removed Python version in old local checkouts
+env/
 .coverage
 *.pyc
 __pycache__
 
-test/temp.txt
-src/tmp_*.py
 *.paint
 *.paint.txt
 
 .DS_Store
+
+# Rust (Cargo.lock is committed)
+/target
+
+# insta snapshot review leftovers
+*.snap.new

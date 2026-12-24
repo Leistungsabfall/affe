@@ -1,0 +1,22 @@
+---
+source: crates/affe/src/editor/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+|  96   line 96
+|  97   line 97
+|  98   line 98
+|  99   line 99
+| 100   line 100
+--- styles ---
+|aaaaabbccccbbbbbbbbaa
+|aaaaabbccccbbbbbbbbaa
+|aaaaabbccccbbbbbbbbaa
+|aaaaabbccccbbbbbbbbaa
+|dddddbbccccbbbbbbbbea
+a = #cccccc on #444444
+b = #cccccc on #333333
+c = #66ff66 on #333333
+d = #444444 on #888888
+e = #cccccc on #888888
+cursor = 7,4

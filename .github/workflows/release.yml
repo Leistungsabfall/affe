@@ -21,7 +21,7 @@ jobs:
       is_on_main: ${{ steps.context.outputs.is_on_main }}
       version: ${{ steps.context.outputs.version }}
     steps:
-      - name: Verify branch Unit Tests workflow already passed for this commit
+      - name: Verify branch Rust workflow already passed for this commit
         uses: actions/github-script@v8
         with:
           script: |
@@ -35,7 +35,7 @@ jobs:
               const response = await github.rest.actions.listWorkflowRuns({
                 owner,
                 repo,
-                workflow_id: 'unit_tests.yml',
+                workflow_id: 'rust.yml',
                 head_sha: sha,
                 event: 'push',
                 per_page: 100,
@@ -47,7 +47,7 @@ jobs:
 
               if (runs.length === 0) {
                 core.info(
-                  `No 'Unit Tests' run found yet for commit ${sha}. Waiting ${pollIntervalMs / 1000}s...`
+                  `No 'Rust' run found yet for commit ${sha}. Waiting ${pollIntervalMs / 1000}s...`
                 );
                 await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
                 continue;
@@ -55,7 +55,7 @@ jobs:
 
               const latestRun = runs[0];
               core.info(
-                `Latest 'Unit Tests' run status=${latestRun.status}, conclusion=${latestRun.conclusion ?? 'n/a'}: ${latestRun.html_url}`
+                `Latest 'Rust' run status=${latestRun.status}, conclusion=${latestRun.conclusion ?? 'n/a'}: ${latestRun.html_url}`
               );
 
               if (latestRun.status !== 'completed') {
@@ -64,19 +64,19 @@ jobs:
               }
 
               if (latestRun.conclusion === 'success') {
-                core.info(`Found successful Unit Tests run: ${latestRun.html_url}`);
+                core.info(`Found successful Rust run: ${latestRun.html_url}`);
                 return;
               }
 
               core.setFailed(
-                `Unit Tests workflow for commit ${sha} completed with conclusion '${latestRun.conclusion}'. ` +
+                `Rust workflow for commit ${sha} completed with conclusion '${latestRun.conclusion}'. ` +
                 `See ${latestRun.html_url}`
               );
               return;
             }
 
             core.setFailed(
-              `Timed out after ${timeoutMs / 60000} minutes waiting for a completed successful 'Unit Tests' run for commit ${sha}.`
+              `Timed out after ${timeoutMs / 60000} minutes waiting for a completed successful 'Rust' run for commit ${sha}.`
             );
 
       - name: Checkout repository
@@ -111,37 +111,111 @@ jobs:
           echo "Tagged commit '${{ github.sha }}' is not on main."
           exit 1
 
-  create-release-artifacts:
-    name: Bundle files for release
+  build:
+    name: Build ${{ matrix.target }}
     needs: check-valid-tag-on-main
     if: needs.check-valid-tag-on-main.outputs.is_on_main == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          # The Linux binaries are static (musl), so that they run on every distribution. The
+          # Oniguruma C code is compiled with `musl-gcc` from the `musl-tools` package; each
+          # architecture is built natively on a runner of that architecture.
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-latest
+            musl: true
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-24.04-arm
+            musl: true
+          # Both macOS binaries are built on Apple silicon (the Intel binary is cross-compiled
+          # with the macOS SDK; Intel runners are being phased out by GitHub).
+          - target: x86_64-apple-darwin
+            os: macos-latest
+            musl: false
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            musl: false
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           ref: ${{ github.sha }}
 
-      - name: Create version.txt for affe
+      # The toolchain (and its components) is pinned in rust-toolchain.toml.
+      - name: Install pinned toolchain and target
         run: |
-          echo '${{ needs.check-valid-tag-on-main.outputs.version }}' > version.txt
+          rustup toolchain install
+          rustup target add '${{ matrix.target }}'
 
-      - name: Create release bundle
+      - name: Install musl C compiler
+        if: matrix.musl
         run: |
-          ./scripts/install.sh dist && \
-          tar czf affe.tar.gz -C dist .
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
 
-      - name: Upload release bundle
+      - name: Build and package
+        env:
+          # build.rs scripts of C dependencies (onig_sys) pick their compiler from these variables.
+          CC_x86_64_unknown_linux_musl: musl-gcc
+          CC_aarch64_unknown_linux_musl: musl-gcc
+        run: ./scripts/package_release.sh '${{ matrix.target }}' '${{ needs.check-valid-tag-on-main.outputs.version }}' dist
+
+      # The archive holds the binary and the two licence files; the binary must start and report the
+      # version of the tag. The Intel macOS binary runs under Rosetta where it is available; the run
+      # is skipped (not failed) elsewhere.
+      - name: Smoke test
+        run: |
+          MEMBERS="$(tar tzf 'dist/affe-${{ matrix.target }}.tar.gz' | LC_ALL=C sort | tr '\n' ' ')"
+          if [ "$MEMBERS" != 'LICENSE affe third-party-licenses.txt ' ]; then
+            echo "Unexpected archive contents: $MEMBERS"
+            exit 1
+          fi
+          mkdir smoke
+          tar xzf 'dist/affe-${{ matrix.target }}.tar.gz' -C smoke
+          case '${{ matrix.target }}' in
+            x86_64-apple-darwin)
+              if arch -x86_64 true 2>/dev/null; then
+                RUN='arch -x86_64'
+              else
+                echo 'Rosetta is not available, skipping the smoke test'
+                exit 0
+              fi
+              ;;
+            *) RUN='' ;;
+          esac
+          ACTUAL="$($RUN ./smoke/affe -v)"
+          echo "affe -v: $ACTUAL"
+          if [ "$ACTUAL" != '${{ needs.check-valid-tag-on-main.outputs.version }}' ]; then
+            echo 'The binary does not report the release version'
+            exit 1
+          fi
+          ./smoke/affe --help > /dev/null
+          if [ '${{ matrix.musl }}' = 'true' ]; then
+            # a static binary has no dynamic loader
+            if ldd ./smoke/affe 2>&1 | grep -Eq 'libc\.so|ld-linux'; then
+              echo 'The Linux binary is not static'
+              exit 1
+            fi
+          fi
+
+      - name: Upload release artifacts
         uses: actions/upload-artifact@v6
         with:
-          name: release-artifacts
-          path: affe.tar.gz
+          name: release-${{ matrix.target }}
+          path: |
+            dist/affe-${{ matrix.target }}.tar.gz
+            dist/affe-${{ matrix.target }}.tar.gz.sha256
+          if-no-files-found: error
 
   publish:
     name: Publish release
     needs:
       - check-valid-tag-on-main
-      - create-release-artifacts
+      - build
     if: needs.check-valid-tag-on-main.outputs.is_on_main == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -153,7 +227,8 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v7
         with:
-          name: release-artifacts
+          pattern: release-*
+          merge-multiple: true
           path: release-artifacts
 
       - name: Build release notes from latest changelog entry
@@ -199,23 +274,24 @@ jobs:
             echo 'affe --update'
             echo '```'
             echo
-            echo '**Note:** Works since Release `1.1.0`.'
+            echo '**Note:** Works since Release `1.1.0`. Updating from a release before `2.0.0` replaces the Python version with the Rust version.'
             echo
             echo '### Manual Installation'
             echo
-            echo 'If you want to install this release manually, download [affe.tar.gz](https://github.com/Leistungsabfall/affe/releases/download/${{ needs.check-valid-tag-on-main.outputs.version }}/affe.tar.gz) and run the following commands:'
+            echo 'Download the archive for your system from the assets of this release:'
+            echo
+            echo '- `affe-x86_64-unknown-linux-musl.tar.gz` (Linux, Intel/AMD)'
+            echo '- `affe-aarch64-unknown-linux-musl.tar.gz` (Linux, ARM)'
+            echo '- `affe-x86_64-apple-darwin.tar.gz` (macOS, Intel)'
+            echo '- `affe-aarch64-apple-darwin.tar.gz` (macOS, Apple silicon)'
+            echo
+            echo 'Each archive has a `.sha256` file next to it. Verify the download and install it:'
             echo
             echo '```sh'
+            echo 'shasum -a 256 -c affe-<target>.tar.gz.sha256'
             echo 'rm -rf ~/.affe'
             echo 'mkdir -p ~/.affe'
-            echo 'tar xzf <path-to-affe.tar.gz> -C ~/.affe'
-            echo 'cd ~/.affe'
-            echo 'python3.14 -m venv env # Replace python3.14 with your python version'
-            echo '. env/bin/activate'
-            echo 'python -m pip install --upgrade pip'
-            echo 'pip install -r res/requirements.txt'
-            echo 'deactivate'
-            echo 'rm -f <path-to-affe.tar.gz>'
+            echo 'tar xzf affe-<target>.tar.gz -C ~/.affe'
             echo '```'
             echo
             echo 'Then add the following line to your shell profile file (e.g. `~/.profile` or `~/.zprofile`):'
@@ -257,5 +333,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.check-valid-tag-on-main.outputs.version }}
-          files: release-artifacts/*.tar.gz
+          files: |
+            release-artifacts/*.tar.gz
+            release-artifacts/*.tar.gz.sha256
           body_path: release-notes.md

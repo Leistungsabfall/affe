@@ -1,0 +1,26 @@
+---
+source: crates/affe/src/editor/highlight/tests.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| 1   todo = 1
+| 2   s = "TODO"··# ToDo: fix
+| 3
+|
+--- styles ---
+|aaabbcccccdcebbbbbbbbbbbbbbbbbbbbbbfa
+|aaabbccdcgggggghhiijjjjiiiiibbbbbbbfa
+|kkkbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfa
+|aaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfa
+a = #cccccc on #444444
+b = #cccccc on #333333
+c = #f8f8f2 on #333333
+d = #f92672 on #333333
+e = #be84ff on #333333
+f = #cccccc on #888888
+g = #e6db74 on #333333
+h = #777777 on #333333
+i = #75715e on #333333
+j = #444444 on #eeee00
+k = #444444 on #888888
+cursor = 5,2

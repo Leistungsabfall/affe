@@ -1,0 +1,14 @@
+---
+source: crates/affe/src/app/blame_tests.rs
+expression: "f.h.lines()[2..].join(\"\\n\")"
+---
+ 1   changed┌──────────────────────────| Restore from git |───────────────────────────┐
+ 2   two    │                                                                         │
+ 3          │ Resets this file to the version stored in git (git checkout -- <file>). │
+            │ Current changes will get lost.                                          │
+            │                                                                         │
+            │                     <Cancel> <Perform git checkout>                     │
+            │                                                                         │
+            └─────────────────────────────────────────────────────────────────────────┘
+
+ Esc = Exit | F7 = Menu | F12 = Readme                                                     1:9   🐵

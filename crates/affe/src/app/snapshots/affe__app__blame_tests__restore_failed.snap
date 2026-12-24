@@ -1,0 +1,14 @@
+---
+source: crates/affe/src/app/blame_tests.rs
+expression: "f.h.lines()[2..].join(\"\\n\")"
+---
+ 1   xone       ┌────────────────| Error performing git checkout |────────────────┐
+ 2              │                                                                 │
+                │ Restoring failed. This file does not seem to be tracked by git. │
+                │                                                                 │
+                │                             <Close>                             │
+                │                                                                 │
+                └─────────────────────────────────────────────────────────────────┘
+
+
+ Esc = Exit | F7 = Menu | F12 = Readme                                                     1:2   🐵

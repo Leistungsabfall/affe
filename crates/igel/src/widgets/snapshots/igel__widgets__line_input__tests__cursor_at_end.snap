@@ -1,0 +1,11 @@
+---
+source: crates/igel/src/widgets/line_input.rs
+expression: h.snapshot()
+---
+--- text ---
+|hello world
+|
+--- styles ---
+|aaaaaaaaaaaa
+a = #000000 on #aaaaaa
+cursor = 11,0

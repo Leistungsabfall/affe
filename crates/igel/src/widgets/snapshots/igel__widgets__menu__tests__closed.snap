@@ -1,0 +1,37 @@
+---
+source: crates/igel/src/widgets/menu.rs
+expression: f.h.snapshot()
+---
+--- text ---
+| File  Edit  View  Empty  Help
+|[ ]base
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+|base layer text, base layer text
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a = #cccccc on #333333
+b = #ffffff on #333333
+cursor = 1,1

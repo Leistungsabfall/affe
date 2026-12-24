@@ -1,139 +1,204 @@
 #!/usr/bin/env sh
+# Installer of affe, served at https://affe.sh/install:  curl -fsSL affe.sh/install | sh
+#
+# Downloads the prebuilt binary of the latest release for this OS and CPU architecture into
+# ~/.affe and adds that directory to the PATH of the shells found on this machine. The `affe` binary
+# and the license files next to it in the release archive (LICENSE, third-party-licenses.txt) are
+# extracted; anything else in the archive is not.
+#
+# Environment variables (all optional; mostly meant for testing):
+#   AFFE_INSTALL_DIR        Where to install (default: $HOME/.affe).
+#   AFFE_RELEASE_BASE_URL   Where the releases are (default: the GitHub releases of the repository).
+#                           The archive is $AFFE_RELEASE_BASE_URL/<version>/affe-<target>.tar.gz and
+#                           may be a file:// URL.
+#   AFFE_VERSION            The version to install (x.y.z); skips the lookup of the latest version.
+#   AFFE_PRINT_TARGET       If set, only print the detected target (e.g. aarch64-apple-darwin).
 set -eu
 
-echo '(  0%) Installing affe...'
 REPO_URL='https://github.com/Leistungsabfall/affe'
-TARGET_DIR="$HOME/.affe"
+TARGET_DIR="${AFFE_INSTALL_DIR:-${HOME:?HOME is not set}/.affe}"
 TARGET_DIR_BAK="$TARGET_DIR.bak"
-ARCHIVE_NAME='affe.tar.gz'
+RELEASE_BASE_URL="${AFFE_RELEASE_BASE_URL:-$REPO_URL/releases/download}"
+VERSION_REGEX='^[0-9]+\.[0-9]+\.[0-9]+$'
 
-delete_target_dir_bak() {
-  rm -rf "$TARGET_DIR_BAK"
-}
-
-if [ -d "$TARGET_DIR" ]; then
-  delete_target_dir_bak
-  mv "$TARGET_DIR" "$TARGET_DIR_BAK"
-fi
-
-delete_archive() {
-  rm -f "$TARGET_DIR/$ARCHIVE_NAME"
-}
-
-delete_target_dir() {
-  rm -rf "$TARGET_DIR"
-}
+TMP_DIR=''
+TOUCHED=0 # 1 once the existing installation has been moved away (or the target dir was created)
+DONE=0
 
 rollback() {
-  delete_archive
-  delete_target_dir
+  rm -rf "$TARGET_DIR"
   if [ -d "$TARGET_DIR_BAK" ]; then
     mv "$TARGET_DIR_BAK" "$TARGET_DIR"
   fi
 }
 
-echo_and_exit() {
+on_exit() {
+  status=$?
+  trap - EXIT
+  if [ -n "$TMP_DIR" ]; then
+    rm -rf "$TMP_DIR"
+  fi
+  if [ "$DONE" -ne 1 ] && [ "$TOUCHED" -eq 1 ]; then
+    echo
+    echo 'Rolling back all changes'
+    rollback
+  fi
+  if [ "$DONE" -ne 1 ]; then
+    echo
+    echo "Visit $REPO_URL for instructions on how to build and run affe from source"
+    [ "$status" -ne 0 ] || status=1
+  fi
+  exit "$status"
+}
+
+trap on_exit EXIT
+trap 'exit 1' HUP INT TERM
+
+fail() {
   echo "$1"
-  echo
-  echo 'Rolling back all changes'
-  rollback
-  echo
-  echo "Visit $REPO_URL for instructions on how to run affe from source"
   exit 1
 }
 
-check_python_version() {
-  echo '( 10%) Checking for Python 3.10 or higher...'
-  PYTHON_BIN=''
+detect_target() {
+  os=$(uname -s)
+  arch=$(uname -m)
 
-  for minor in 20 19 18 17 16 15 14 13 12 11 10; do
-    candidate="python3.$minor"
-    if command -v "$candidate" > /dev/null 2>&1; then
-      PYTHON_BIN="$candidate"
-      break
-    fi
-  done
+  case "$arch" in
+    x86_64 | amd64) arch='x86_64' ;;
+    aarch64 | arm64) arch='aarch64' ;;
+    *) fail "Unsupported CPU architecture: $arch (supported: x86_64, aarch64)" ;;
+  esac
 
-  if [ -z "$PYTHON_BIN" ] && command -v python3 > /dev/null 2>&1; then
-    PYTHON_VERSION=$(python3 --version 2>&1 | awk '{print $2}')
-    PYTHON_MAJOR=$(echo "$PYTHON_VERSION" | cut -d. -f1)
-    PYTHON_MINOR=$(echo "$PYTHON_VERSION" | cut -d. -f2)
+  case "$os" in
+    Linux) TARGET="$arch-unknown-linux-musl" ;;
+    Darwin)
+      # A shell that runs under Rosetta 2 reports x86_64 on an Apple silicon Mac.
+      if [ "$arch" = 'x86_64' ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" = '1' ]; then
+        arch='aarch64'
+      fi
+      TARGET="$arch-apple-darwin"
+      ;;
+    *) fail "Unsupported operating system: $os (supported: Linux, macOS)" ;;
+  esac
+}
 
-    if [ "$PYTHON_MAJOR" -eq 3 ] && [ "$PYTHON_MINOR" -ge 10 ]; then
-      PYTHON_BIN="python3"
-    fi
-  fi
-
-  if [ -z "$PYTHON_BIN" ]; then
-    echo_and_exit 'Python 3.10 or higher is required, but no supported version was found'
+sha256_of() {
+  if command -v sha256sum > /dev/null 2>&1; then
+    sha256sum "$1" | cut -d ' ' -f 1
+  elif command -v shasum > /dev/null 2>&1; then
+    shasum -a 256 "$1" | cut -d ' ' -f 1
+  elif command -v openssl > /dev/null 2>&1; then
+    openssl dgst -sha256 "$1" | sed 's/.*= *//'
+  else
+    return 1
   fi
 }
 
-create_target_dir() {
-  echo "( 20%) Creating target directory $TARGET_DIR..."
-  if ! mkdir -p "$TARGET_DIR"; then
-    echo_and_exit "Failed to create target directory $TARGET_DIR"
+determine_version() {
+  if [ -n "${AFFE_VERSION:-}" ]; then
+    VERSION="$AFFE_VERSION"
+    if ! echo "$VERSION" | grep -Eq "$VERSION_REGEX"; then
+      fail "Invalid version in AFFE_VERSION: $VERSION (expected x.y.z)"
+    fi
+    return
+  fi
+
+  echo "( 20%) Determining latest release from $REPO_URL..."
+  # No GitHub API call
+  VERSION=$(curl -sL --connect-timeout 10 -o /dev/null -w '%{url_effective}' "$REPO_URL/releases/latest" | sed 's#.*/tag/##' || true)
+  if ! echo "$VERSION" | grep -Eq "$VERSION_REGEX"; then
+    echo 'Could not fetch latest version from GitHub, trying fallback method...'
+
+    # Fallback: the Location header of the redirect
+    VERSION=$(curl -sI --connect-timeout 10 "$REPO_URL/releases/latest" | grep -i '^location' | sed 's|.*/tag/||' | tr -d '\r' || true)
+    if ! echo "$VERSION" | grep -Eq "$VERSION_REGEX"; then
+      fail 'Could not fetch latest version from GitHub, try again later'
+    fi
   fi
 }
 
 download_archive() {
-  echo "( 30%) Determining latest release from $REPO_URL..."
-  VERSION_REGEX='^[0-9]+\.[0-9]+\.[0-9]+$'
+  ARCHIVE_NAME="affe-$TARGET.tar.gz"
+  ARCHIVE="$TMP_DIR/$ARCHIVE_NAME"
+  DOWNLOAD_URL="$RELEASE_BASE_URL/$VERSION/$ARCHIVE_NAME"
 
-  # No GitHub API call
-  VERSION=$(curl -sL -o /dev/null -w %{url_effective} "$REPO_URL/releases/latest" | sed 's#.*/tag/##' || true)
-  if ! echo "$VERSION" | grep -Eq "$VERSION_REGEX"; then
-    echo 'Could not fetch latest version from GitHub, trying fallback method...'
+  echo "( 30%) Downloading affe version $VERSION for $TARGET..."
+  if ! curl -sSL --fail "$DOWNLOAD_URL" -o "$ARCHIVE"; then
+    fail "Downloading $DOWNLOAD_URL failed"
+  fi
+  if [ ! -s "$ARCHIVE" ]; then
+    fail "Downloaded file from $DOWNLOAD_URL is empty"
+  fi
 
-    # Fallback: GitHub API call (may fail due to rate limits)
-    VERSION=$(curl -sI "$REPO_URL/releases/latest" | grep -i ^location | sed 's|.*/tag/||' | tr -d '\r' || true)
-    if ! echo "$VERSION" | grep -Eq "$VERSION_REGEX"; then
-      echo_and_exit 'Could not fetch latest version due to GitHub API rate limits, try again later'
+  echo '( 40%) Verifying download...'
+  if curl -sSL --fail "$DOWNLOAD_URL.sha256" -o "$ARCHIVE.sha256" 2> /dev/null; then
+    EXPECTED=$(head -n 1 "$ARCHIVE.sha256" | cut -d ' ' -f 1 | tr 'A-F' 'a-f')
+    if ! ACTUAL=$(sha256_of "$ARCHIVE"); then
+      fail 'No tool to compute a SHA-256 checksum found (sha256sum, shasum or openssl)'
     fi
+    ACTUAL=$(echo "$ACTUAL" | tr 'A-F' 'a-f')
+    if [ -z "$EXPECTED" ] || [ "$EXPECTED" != "$ACTUAL" ]; then
+      fail "Checksum mismatch for $ARCHIVE_NAME (expected '$EXPECTED', got '$ACTUAL')"
+    fi
+  else
+    echo "Warning: no checksum file found at $DOWNLOAD_URL.sha256, skipping checksum verification"
   fi
 
-  echo "( 40%) Downloading affe version $VERSION..."
-  DOWNLOAD_URL="$REPO_URL/releases/download/$VERSION/$ARCHIVE_NAME"
-  if ! curl -sSL --fail "$DOWNLOAD_URL" -o "$TARGET_DIR/$ARCHIVE_NAME"; then
-    echo_and_exit "Downloading $DOWNLOAD_URL failed"
+  if ! tar tzf "$ARCHIVE" > "$TMP_DIR/listing" 2> /dev/null; then
+    fail 'Downloaded archive is not a valid tar.gz file'
   fi
+  if grep -Eq '(^/|(^|/)\.\.(/|$))' "$TMP_DIR/listing"; then
+    fail 'Downloaded archive contains unsafe paths'
+  fi
+  if ! grep -Eqx '(\./)?affe' "$TMP_DIR/listing"; then
+    fail 'Downloaded archive does not contain the affe binary'
+  fi
+  BINARY_MEMBER=$(grep -Ex '(\./)?affe' "$TMP_DIR/listing" | head -n 1)
+  # The license files are installed next to the binary when the archive has them.
+  LICENSE_MEMBERS=$(grep -Ex '(\./)?(LICENSE|third-party-licenses\.txt)' "$TMP_DIR/listing" || true)
 }
 
-extract_archive() {
-  echo '( 50%) Extracting affe archive...'
-  if ! tar xzf "$TARGET_DIR/$ARCHIVE_NAME" -C "$TARGET_DIR"; then
-    echo_and_exit 'Downloaded archive is not a valid tar.gz file'
+install_archive() {
+  echo "( 60%) Installing affe into $TARGET_DIR..."
+  TOUCHED=1
+  rm -rf "$TARGET_DIR_BAK"
+  if [ -e "$TARGET_DIR" ]; then
+    mv "$TARGET_DIR" "$TARGET_DIR_BAK"
   fi
-}
-
-create_python_env() {
-  echo '( 60%) Creating Python virtual environment...'
-  if ! "$PYTHON_BIN" -m venv "$TARGET_DIR/env"; then
-    echo_and_exit 'Failed to create Python virtual environment'
+  if ! mkdir -p "$TARGET_DIR"; then
+    fail "Failed to create target directory $TARGET_DIR"
   fi
-
-  echo '( 70%) Upgrading pip in the virtual environment...'
-  if ! "$TARGET_DIR/env/bin/pip" install --quiet --upgrade pip; then
-    echo_and_exit 'Failed to upgrade pip in the virtual environment'
+  # The member names are exact names matched in download_archive (no spaces or wildcards): split
+  # them into words.
+  # shellcheck disable=SC2086
+  if ! tar xzf "$ARCHIVE" -C "$TARGET_DIR" "$BINARY_MEMBER" $LICENSE_MEMBERS; then
+    fail 'Failed to extract the downloaded archive'
   fi
+  chmod 755 "$TARGET_DIR/affe" || fail 'Failed to make the affe binary executable'
 
-  echo '( 80%) Installing Python dependencies in the virtual environment...'
-  if ! "$TARGET_DIR/env/bin/pip" install --quiet --no-cache-dir -r "$TARGET_DIR/res/requirements.txt"; then
-    echo_and_exit 'Failed to install Python dependencies in the virtual environment'
+  echo '( 80%) Checking that affe runs...'
+  if ! "$TARGET_DIR/affe" -v > /dev/null 2>&1; then
+    fail 'The downloaded affe binary does not run on this machine'
   fi
 }
 
 append_line_once() {
   line="$1"
   file="$2"
-  if ! grep -Fqx "$line" "$file"; then
+  if ! grep -Fqx "$line" "$file" 2> /dev/null; then
     printf '\n%s\n' "$line" >> "$file"
   fi
 }
 
 export_to_path() {
   echo '( 90%) Adding affe to PATH...'
-  POSIX_LINE='export PATH="$PATH:$HOME/.affe"'
+  if [ -z "${AFFE_INSTALL_DIR:-}" ]; then
+    POSIX_LINE='export PATH="$PATH:$HOME/.affe"'
+    FISH_LINE='fish_add_path -m "$HOME/.affe"'
+  else
+    POSIX_LINE="export PATH=\"\$PATH:$TARGET_DIR\""
+    FISH_LINE="fish_add_path -m \"$TARGET_DIR\""
+  fi
 
   for f in "$HOME/.zshenv" "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile"; do
     if [ -f "$f" ]; then
@@ -141,22 +206,31 @@ export_to_path() {
     fi
   done
 
-  if command -v fish >/dev/null 2>&1; then
+  if command -v fish > /dev/null 2>&1; then
     mkdir -p "$HOME/.config/fish/conf.d"
-    FISH_FILE="$HOME/.config/fish/conf.d/10-affe-path.fish"
-    FISH_LINE='fish_add_path -m "$HOME/.affe"'
-    append_line_once "$FISH_LINE" "$FISH_FILE"
+    append_line_once "$FISH_LINE" "$HOME/.config/fish/conf.d/10-affe-path.fish"
   fi
 }
 
-check_python_version
-create_target_dir
+detect_target
+if [ -n "${AFFE_PRINT_TARGET:-}" ]; then
+  DONE=1
+  echo "$TARGET"
+  exit 0
+fi
+
+echo '(  0%) Installing affe...'
+command -v curl > /dev/null 2>&1 || fail 'curl is required, but was not found'
+command -v tar > /dev/null 2>&1 || fail 'tar is required, but was not found'
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/affe-install.XXXXXX") || fail 'Failed to create a temporary directory'
+
+determine_version
 download_archive
-extract_archive
-create_python_env
+install_archive
 export_to_path
-delete_archive
-delete_target_dir_bak
+
+DONE=1
+rm -rf "$TARGET_DIR_BAK"
 
 echo '(100%) Installation complete!'
 echo
@@ -164,11 +238,11 @@ echo 'affe has been added to your PATH variable.'
 echo
 echo 'If you want to use affe immediately, restart your terminal or run the following command:'
 echo
-echo '    export PATH="$PATH:$HOME/.affe"'
+echo "    export PATH=\"\$PATH:$TARGET_DIR\""
 echo
 echo 'To use affe with sudo, create a symlink:'
 echo
-echo '    sudo ln -sf $HOME/.affe/affe /usr/local/bin/affe'
+echo "    sudo ln -sf $TARGET_DIR/affe /usr/local/bin/affe"
 echo
 echo 'To set affe as your default editor, run:'
 echo

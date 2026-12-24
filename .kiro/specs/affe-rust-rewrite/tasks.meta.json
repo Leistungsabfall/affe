@@ -1,0 +1,347 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Workspace skeleton, CLI, CI": [
+      {
+        "executionId": "0e5ce9bf-559c-45d1-9c21-2fe1b574167c",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797413721161
+      },
+      {
+        "executionId": "0e5ce9bf-559c-45d1-9c21-2fe1b574167c",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797413865948
+      }
+    ],
+    "2. Igel text width & styles": [
+      {
+        "executionId": "a50d6f1b-c8f7-445a-9917-f1577a253c01",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797499065397
+      },
+      {
+        "executionId": "a50d6f1b-c8f7-445a-9917-f1577a253c01",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797500994055
+      }
+    ],
+    "3. Igel cell buffer, diff renderer, terminal": [
+      {
+        "executionId": "02c81926-44d3-4fda-8c80-c6fc9378fb33",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797503022353
+      },
+      {
+        "executionId": "02c81926-44d3-4fda-8c80-c6fc9378fb33",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797503423746
+      }
+    ],
+    "4. Igel event loop, keys, mouse": [
+      {
+        "executionId": "66e6e7f4-5aaf-40f6-90c3-e53013786f90",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797506492687
+      },
+      {
+        "executionId": "66e6e7f4-5aaf-40f6-90c3-e53013786f90",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797506971553
+      }
+    ],
+    "5. Igel `TextBuffer` (editing core)": [
+      {
+        "executionId": "ca376cd8-c72d-447e-ae63-7df5f8f10be2",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797507033674
+      },
+      {
+        "executionId": "ca376cd8-c72d-447e-ae63-7df5f8f10be2",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797507475391
+      }
+    ],
+    "6. Igel layout, widget tree, focus, hit-testing": [
+      {
+        "executionId": "24427e4d-08f7-4b04-a07f-93b14dc302ab",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797507553523
+      },
+      {
+        "executionId": "24427e4d-08f7-4b04-a07f-93b14dc302ab",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797509246538
+      }
+    ],
+    "7. Igel widgets": [
+      {
+        "executionId": "6007a10a-22d6-45b6-aa52-741bd44f255b",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797509310152
+      },
+      {
+        "executionId": "8e98fe2e-7dc1-45c2-a000-64191d2d36c7",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797518716869
+      }
+    ],
+    "8. Affe minimal end-to-end editor": [
+      {
+        "executionId": "95c33eaf-7fcb-4142-b773-3266b4504d29",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797518866815
+      },
+      {
+        "executionId": "95c33eaf-7fcb-4142-b773-3266b4504d29",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797519703276
+      }
+    ],
+    "9. Line numbers & scrollbar margins": [
+      {
+        "executionId": "3dad58ad-b195-4e2d-875e-7081699f27f0",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797520167616
+      },
+      {
+        "executionId": "3dad58ad-b195-4e2d-875e-7081699f27f0",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797520516801
+      }
+    ],
+    "10. Navigation & selection commands": [
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797531077317
+      },
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797531727666
+      }
+    ],
+    "11. Editing commands": [
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797531745681
+      },
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797532657985
+      }
+    ],
+    "12. Clipboard": [
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797532676738
+      },
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797533274926
+      }
+    ],
+    "13. Mouse": [
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797533292356
+      },
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797533854794
+      }
+    ],
+    "14. Syntax assets, mapping, `--print`": [
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797533891491
+      },
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797534453965
+      }
+    ],
+    "15. Incremental background highlighter": [
+      {
+        "executionId": "d6697aaa-56d6-4285-a022-7c59f10813d1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797534483415
+      },
+      {
+        "executionId": "1b77ad7d-4610-4908-b212-f3c5747c154e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797534873144
+      },
+      {
+        "executionId": "1b77ad7d-4610-4908-b212-f3c5747c154e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797537394760
+      }
+    ],
+    "16. Display overlays": [
+      {
+        "executionId": "1b77ad7d-4610-4908-b212-f3c5747c154e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797537419397
+      },
+      {
+        "executionId": "1b77ad7d-4610-4908-b212-f3c5747c154e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797538377792
+      }
+    ],
+    "17. Find & Replace": [
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797667706799
+      },
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797669854468
+      }
+    ],
+    "18. Fuzzy completion": [
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797669881722
+      },
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797671283899
+      }
+    ],
+    "19. Main menu & help dialogs": [
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797671310935
+      },
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797672391722
+      },
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797672396333
+      },
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797672891010
+      }
+    ],
+    "20. Background worker & external changes": [
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797672916930
+      },
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797673589541
+      }
+    ],
+    "21. Git diff marks, minimap, branch": [
+      {
+        "executionId": "e7299573-c8f6-4be9-931d-d4ef24901f35",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797673619566
+      },
+      {
+        "executionId": "7ae7a112-41b5-4cf4-bde1-0fd617c85ef5",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797699043495
+      },
+      {
+        "executionId": "4d5506bb-018b-4b44-be50-5f1d58e3e5f1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797699123232
+      },
+      {
+        "executionId": "4d5506bb-018b-4b44-be50-5f1d58e3e5f1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797700812234
+      }
+    ],
+    "22. Git blame & restore": [
+      {
+        "executionId": "4d5506bb-018b-4b44-be50-5f1d58e3e5f1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797700841151
+      },
+      {
+        "executionId": "4d5506bb-018b-4b44-be50-5f1d58e3e5f1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797701889317
+      }
+    ],
+    "23. Easter eggs I – Mind = Blown & chess": [
+      {
+        "executionId": "4d5506bb-018b-4b44-be50-5f1d58e3e5f1",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797701920201
+      },
+      {
+        "executionId": "87c7de40-7104-4b99-af59-b787c9537c59",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797703738294
+      },
+      {
+        "executionId": "87c7de40-7104-4b99-af59-b787c9537c59",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797704049319
+      }
+    ],
+    "24. Easter eggs II – paint": [
+      {
+        "executionId": "87c7de40-7104-4b99-af59-b787c9537c59",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797704074515
+      },
+      {
+        "executionId": "87c7de40-7104-4b99-af59-b787c9537c59",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797705819078
+      }
+    ],
+    "25. Performance gates": [
+      {
+        "executionId": "95250158-7f7b-4f8e-9669-f421c3a28a1e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797784673997
+      },
+      {
+        "executionId": "95250158-7f7b-4f8e-9669-f421c3a28a1e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797785417428
+      }
+    ],
+    "26. Distribution & cutover": [
+      {
+        "executionId": "95250158-7f7b-4f8e-9669-f421c3a28a1e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797785454514
+      },
+      {
+        "executionId": "95250158-7f7b-4f8e-9669-f421c3a28a1e",
+        "chatSessionId": "sess_ffd9f9ef-ccf8-4b0b-ac4d-ea03884afb85",
+        "timestamp": 1797786525304
+      }
+    ]
+  }
+}

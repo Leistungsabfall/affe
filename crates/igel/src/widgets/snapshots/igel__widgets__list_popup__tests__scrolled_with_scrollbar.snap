@@ -1,0 +1,61 @@
+---
+source: crates/igel/src/widgets/list_popup.rs
+expression: h.snapshot()
+---
+--- text ---
+|[ ]c
+|xxxxxxxxxxxxxxxxxxxxxxxx
+|
+|     word03
+|     word04
+|     word05
+|     word06
+|     word07
+|     word08
+|     word09
+|     word10
+|     word11
+|     word12
+|     word13
+|     word14
+|     word15
+|     word16
+|     word17
+|     word18
+|
+|
+|
+|
+|
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccebbbbbbbbbbb
+|bbbbccccccccebbbbbbbbbbb
+|bbbbccccccccebbbbbbbbbbb
+|bbbbccccccccebbbbbbbbbbb
+|bbbbccccccccebbbbbbbbbbb
+|bbbbccccccccebbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbffffffffdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+a = #ffffff on #333333
+b = #cccccc on #333333
+c = #ffffff on #008888
+d = #cccccc on #444444
+e = #cccccc on #888888
+f = #000000 on #00aaaa
+cursor = 1,0

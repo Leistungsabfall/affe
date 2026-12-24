@@ -1,0 +1,28 @@
+---
+source: crates/igel/src/widgets/list_popup.rs
+expression: h.snapshot()
+---
+--- text ---
+|[ ]c
+|xxxxxxxxxxxxxxxxxxxxxxxx
+|
+|     word00
+|     word01
+|     word02
+|     word03
+|     word04
+|
+--- styles ---
+|aaaaaaaaaaaaaaaaaaaaaaaa
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+|bbbbccccccccbbbbbbbbbbbb
+|bbbbccccccccbbbbbbbbbbbb
+|bbbbccccccccbbbbbbbbbbbb
+|bbbbccccccccbbbbbbbbbbbb
+|bbbbccccccccbbbbbbbbbbbb
+|bbbbbbbbbbbbbbbbbbbbbbbb
+a = #ffffff on #333333
+b = #cccccc on #333333
+c = #ffffff on #008888
+cursor = 1,0
