@@ -111,6 +111,18 @@ fn convert_error(error: lexopt::Error) -> CliError {
     }
 }
 
+/// The text printed when `affe` is started without a file (`check_for_file` of the Python
+/// version): the version line and how to pass a file.
+pub fn no_file_text() -> String {
+    format!(
+        "This is affe - a full-fledged editor (version {VERSION}).\n\
+         I need a file to open. Run me like this:\n\
+         \n\
+         \x20 affe <file>\n\
+         \n"
+    )
+}
+
 /// The text printed for `-h` / `--help`.
 pub fn help_text() -> String {
     format!(
@@ -260,6 +272,16 @@ mod tests {
             }
         );
         assert_eq!(mapped.to_string(), "option '--out' requires a value");
+    }
+
+    #[test]
+    fn without_a_file_affe_says_how_to_run_it() {
+        let text = no_file_text();
+        let version = format!("This is affe - a full-fledged editor (version {VERSION}).\n");
+        assert_eq!(
+            text.strip_prefix(&version),
+            Some("I need a file to open. Run me like this:\n\n  affe <file>\n\n")
+        );
     }
 
     #[test]

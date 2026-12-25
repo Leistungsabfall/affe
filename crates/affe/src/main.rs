@@ -50,11 +50,7 @@ fn main() -> ExitCode {
     }
 
     let Some(path) = cli.path.as_deref() else {
-        println!(
-            "This is affe - a full-fledged editor (version {}).",
-            cli::VERSION
-        );
-        println!("I need a file to open");
+        print!("{}", cli::no_file_text());
         return ExitCode::SUCCESS;
     };
 
