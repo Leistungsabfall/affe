@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 - unreleased
+## 2.0.0 - 2026-12-25
 
 `affe` is now written in Rust. The Python implementation is gone.
 
