@@ -26,6 +26,10 @@ use igel::{
 /// The size the text asks for (Python `D(preferred=1000)`), clamped to the screen by the layout.
 const PREFERRED: u16 = 1000;
 
+/// Blank cells between the inner frame and the text, so that the text does not touch the border
+/// (the editor leaves a gap before its text too).
+const TEXT_INDENT: u16 = 1;
+
 /// Closes the dialog on the keys the scroll view and the button leave alone: Enter, Space and
 /// Backspace (the Python bindings `Keys.Enter`, `'space'` and `Keys.Backspace` on the frame).
 ///
@@ -108,7 +112,9 @@ pub fn open<M: Clone + 'static>(
     text: &str,
     spans: Option<Vec<Vec<Span>>>,
 ) -> WidgetId {
-    let mut view = ScrollView::new(text).preferred_size(PREFERRED, PREFERRED);
+    let mut view = ScrollView::new(text)
+        .preferred_size(PREFERRED, PREFERRED)
+        .padding_left(TEXT_INDENT);
     if let Some(spans) = spans {
         view.set_spans(spans);
     }

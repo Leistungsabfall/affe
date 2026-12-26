@@ -715,8 +715,8 @@ fn f12_opens_the_readme_with_the_help_header() {
     assert!(screen.contains("Press Esc to close this dialog."));
     let header = f.row_of("Congratulations").unwrap();
     assert!(
-        lines[header as usize].contains("││    Congratulations"),
-        "the header lines keep their four spaces of indentation: {:?}",
+        lines[header as usize].contains("││     Congratulations"),
+        "one blank cell before the text, then the header's four spaces of indentation: {:?}",
         lines[header as usize]
     );
     assert!(f.row_of("README.md").is_some());

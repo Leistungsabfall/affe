@@ -57,6 +57,8 @@ pub struct ScrollView {
     spans: Vec<Vec<Span>>,
     wrap: bool,
     class: String,
+    /// Blank cells left of the text (in the text style).
+    padding_left: u16,
     /// The first visible row.
     scroll: usize,
     rows: Vec<Row>,
@@ -77,6 +79,7 @@ impl ScrollView {
             spans: Vec::new(),
             wrap: true,
             class: "text-area".to_owned(),
+            padding_left: 0,
             scroll: 0,
             rows: Vec::new(),
             rows_width: None,
@@ -124,8 +127,24 @@ impl ScrollView {
         self
     }
 
-    /// Sets the preferred size (columns including the scrollbar, rows). The default is the
-    /// longest line plus the scrollbar by the number of lines; layouts clamp it to the room there
+    /// Leaves `cells` blank columns (in the text style) left of the text; the text wraps in what
+    /// remains. Default 0.
+    #[must_use]
+    pub fn padding_left(mut self, cells: u16) -> ScrollView {
+        self.padding_left = cells;
+        self.rows_width = None;
+        self
+    }
+
+    /// The columns of `area` the text is drawn in: right of the padding, left of the scrollbar.
+    fn text_area(&self, area: Rect) -> Rect {
+        let available = area.width.saturating_sub(1);
+        let padding = self.padding_left.min(available);
+        Rect::new(area.x + padding, area.y, available - padding, area.height)
+    }
+
+    /// Sets the preferred size (columns including the padding and the scrollbar, rows). The
+    /// default is the padding, the longest line and the scrollbar by the number of lines; layouts clamp it to the room there
     /// is, so a very long text simply fills the screen.
     #[must_use]
     pub fn preferred_size(mut self, width: u16, height: u16) -> ScrollView {
@@ -243,10 +262,9 @@ impl<M> Widget<M> for ScrollView {
         if area.width == 0 || area.height == 0 {
             return;
         }
-        let text_width = area.width - 1;
-        self.layout_rows(text_width, area.height);
+        let text_area = self.text_area(area);
+        self.layout_rows(text_area.width, area.height);
 
-        let text_area = Rect::new(area.x, area.y, text_width, area.height);
         let visible = self
             .rows
             .iter()
@@ -288,7 +306,7 @@ impl<M> Widget<M> for ScrollView {
 
     fn handle_event(&mut self, event: &InputEvent, ctx: &mut EventCtx<'_, M>) -> EventResult {
         let area = ctx.area();
-        self.layout_rows(area.width.saturating_sub(1), area.height);
+        self.layout_rows(self.text_area(area).width, area.height);
         let page = area.height.saturating_sub(1).max(1) as isize;
         match event {
             InputEvent::Key(key) if *key == Key::plain(key.code) => match key.code {
@@ -342,7 +360,10 @@ impl<M> Widget<M> for ScrollView {
     fn dimension(&self, axis: Axis, _cross: u16, _query: &dyn LayoutQuery) -> Dimension {
         let (w, h) = self.size.unwrap_or_else(|| {
             let width = self.lines.iter().map(|l| str_width(l)).max().unwrap_or(0);
-            (to_u16(width + 1), to_u16(self.lines.len()))
+            (
+                to_u16(width + usize::from(self.padding_left) + 1),
+                to_u16(self.lines.len()),
+            )
         });
         match axis {
             Axis::Horizontal => Dimension::preferred(w),
@@ -612,6 +633,29 @@ mod tests {
         h.ui.set_root(id);
         h.draw();
         assert_eq!(h.lines(), ["abcde", "xy"]);
+    }
+
+    #[test]
+    fn left_padding_shifts_the_text_and_wraps_in_what_remains() {
+        let mut h = Harness::<()>::new(6, 3);
+        let id = h.ui.add(ScrollView::new("abcdefg\nxy").padding_left(1));
+        h.ui.set_root(id);
+        h.draw();
+        // One blank cell, four text cells, the scrollbar column.
+        assert_eq!(h.lines(), [" abcd", " efg", " xy"]);
+        let view = h.ui.get::<ScrollView>(id).unwrap();
+        assert_eq!(view.row_count(), 3);
+        let preferred = <ScrollView as Widget<()>>::dimension(
+            view,
+            Axis::Horizontal,
+            0,
+            &crate::widgets::testutil::NoQuery,
+        );
+        assert_eq!(
+            preferred.preferred,
+            1 + 7 + 1,
+            "padding, longest line, scrollbar"
+        );
     }
 
     #[test]
