@@ -234,7 +234,7 @@ TextWithComment `.sublime-syntax` (hidden; scope `text.plain.comments`): `^#.*$`
 ## Task Breakdown
 
 **Task 1: Workspace skeleton, CLI, CI**
-- Objective: Cargo workspace (`crates/igel` lib, `crates/affe` bin), pinned toolchain, CI workflow `rust.yml` (fmt, clippy `-D warnings`, test on Ubuntu + macOS).
+- Objective: Cargo workspace (`crates/igel` lib, `crates/affe` bin), pinned toolchain, CI workflow `tests.yml` (fmt, clippy `-D warnings`, test on Ubuntu + macOS).
 - Guidance: port argument parsing with `lexopt` (optional path, `--headless`, `--print`, `--update`, `-v/--version`); version from `AFFE_VERSION` (release), else `git describe --tags`, else `dev` (set by `build.rs`). Python code and its CI remain untouched.
 - Tests: CLI parsing unit tests.
 - Demo: `cargo run -p affe -- -v` prints `dev`; `--help` lists flags.

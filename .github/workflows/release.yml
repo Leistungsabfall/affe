@@ -21,7 +21,7 @@ jobs:
       is_on_main: ${{ steps.context.outputs.is_on_main }}
       version: ${{ steps.context.outputs.version }}
     steps:
-      - name: Verify branch Rust workflow already passed for this commit
+      - name: Verify branch Tests workflow already passed for this commit
         uses: actions/github-script@v8
         with:
           script: |
@@ -35,7 +35,7 @@ jobs:
               const response = await github.rest.actions.listWorkflowRuns({
                 owner,
                 repo,
-                workflow_id: 'rust.yml',
+                workflow_id: 'tests.yml',
                 head_sha: sha,
                 event: 'push',
                 per_page: 100,
@@ -47,7 +47,7 @@ jobs:
 
               if (runs.length === 0) {
                 core.info(
-                  `No 'Rust' run found yet for commit ${sha}. Waiting ${pollIntervalMs / 1000}s...`
+                  `No 'Tests' run found yet for commit ${sha}. Waiting ${pollIntervalMs / 1000}s...`
                 );
                 await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
                 continue;
@@ -55,7 +55,7 @@ jobs:
 
               const latestRun = runs[0];
               core.info(
-                `Latest 'Rust' run status=${latestRun.status}, conclusion=${latestRun.conclusion ?? 'n/a'}: ${latestRun.html_url}`
+                `Latest 'Tests' run status=${latestRun.status}, conclusion=${latestRun.conclusion ?? 'n/a'}: ${latestRun.html_url}`
               );
 
               if (latestRun.status !== 'completed') {
@@ -64,19 +64,19 @@ jobs:
               }
 
               if (latestRun.conclusion === 'success') {
-                core.info(`Found successful Rust run: ${latestRun.html_url}`);
+                core.info(`Found successful Tests run: ${latestRun.html_url}`);
                 return;
               }
 
               core.setFailed(
-                `Rust workflow for commit ${sha} completed with conclusion '${latestRun.conclusion}'. ` +
+                `Tests workflow for commit ${sha} completed with conclusion '${latestRun.conclusion}'. ` +
                 `See ${latestRun.html_url}`
               );
               return;
             }
 
             core.setFailed(
-              `Timed out after ${timeoutMs / 60000} minutes waiting for a completed successful 'Rust' run for commit ${sha}.`
+              `Timed out after ${timeoutMs / 60000} minutes waiting for a completed successful 'Tests' run for commit ${sha}.`
             );
 
       - name: Checkout repository

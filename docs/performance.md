@@ -128,7 +128,7 @@ No optimisation was needed for the task. Details that are worth knowing:
 
 ## CI
 
-`.github/workflows/rust.yml` runs, after fmt, clippy and `cargo test --workspace`:
+`.github/workflows/tests.yml` runs, after fmt, clippy and `cargo test --workspace`:
 
 * `cargo test --release -p affe --test perf_gates --test startup --test idle_cpu` with
   `AFFE_PERF_FACTOR=4` and `AFFE_STARTUP_BUDGET_MS=500`, so that a shared runner that is four times

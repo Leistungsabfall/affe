@@ -1,6 +1,6 @@
 # affe - a full-fledged editor 🐵
 
-[![Tests](https://github.com/Leistungsabfall/affe/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/Leistungsabfall/affe/actions/workflows/rust.yml)
+[![Tests](https://github.com/Leistungsabfall/affe/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Leistungsabfall/affe/actions/workflows/tests.yml)
 [![Release](https://img.shields.io/github/v/release/Leistungsabfall/affe?logo=task&logoColor=959DA5&label=Current%20Release&color=blue&labelColor=343B42&style=flat)](https://github.com/Leistungsabfall/affe/releases/latest)
 [![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange?logo=rust&logoColor=959DA5&labelColor=343B42&style=flat)](https://www.rust-lang.org)
 [![Website](https://img.shields.io/badge/Website-https://affe.sh-lightgreen?logo=htmx&logoColor=959DA5&labelColor=343B42&style=flat)](https://affe.sh)

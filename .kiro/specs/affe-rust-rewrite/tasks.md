@@ -14,7 +14,7 @@ then easter eggs, then performance gates and cutover.
 - [x] 1. Workspace skeleton, CLI, CI
   - Objective: Create the Cargo workspace (`crates/igel` lib, `crates/affe` bin), pin the toolchain, and
     add a CI workflow.
-  - Guidance: Add `.github/workflows/rust.yml` running `cargo fmt --check`, `cargo clippy -- -D warnings`,
+  - Guidance: Add `.github/workflows/tests.yml` running `cargo fmt --check`, `cargo clippy -- -D warnings`,
     and `cargo test` on Ubuntu and macOS. Port CLI argument parsing with `lexopt` (optional path,
     `--headless`, `--print`, `--update`, `-v`/`--version`); resolve the version in
     `build.rs` from `AFFE_VERSION`, else `git describe --tags`, else `"dev"`. Leave the existing Python code and its CI
