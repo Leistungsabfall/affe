@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.1 - unreleased
+## 2.0.1 - 2026-12-26
 
 * Restore some original behavior
 
