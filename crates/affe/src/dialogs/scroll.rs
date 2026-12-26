@@ -1,12 +1,14 @@
 //! The scrollable read-only dialog (`show_scrollable_dialog` of `149165e:src/util/gui_helper.py`).
 //!
 //! ```text
-//! Dialog("Readme")                         the titled outer frame (Esc closes)
-//!   └─ Frame                               the inner frame the Python code puts around its body
-//!        └─ DismissKeys                    Enter, Space, Backspace close
-//!             ├─ ScrollView                the text, read-only, with its scrollbar
-//!             └─ Button("Close")           one row below the text, centred
+//! Dialog("Readme")                         the titled frame (Esc closes)
+//!   └─ DismissKeys                         Enter, Space, Backspace close
+//!        ├─ ScrollView                     the text, read-only, with its scrollbar
+//!        └─ Button("Close")                one row below the text, centred
 //! ```
+//!
+//! The Python code put a second frame inside the dialog's around its body; it is left out, so the
+//! dialog has a single border.
 //!
 //! Like Python (`D(preferred=1000)` for width and height) the dialog asks for far more room than
 //! any terminal has, so it fills the whole screen.
@@ -17,7 +19,7 @@
 //! read-only text area with Up/Down; the view scrolls by one row instead, which looks the same
 //! because the Python text area has no visible cursor.
 
-use igel::widgets::{Button, Dialog, Frame, ScrollView, Span};
+use igel::widgets::{Button, Dialog, ScrollView, Span};
 use igel::{
     Axis, Buffer, Dimension, EventCtx, EventResult, InputEvent, KeyCode, LayoutQuery, Modifiers,
     Rect, RenderCtx, Ui, Widget, WidgetId,
@@ -26,7 +28,7 @@ use igel::{
 /// The size the text asks for (Python `D(preferred=1000)`), clamped to the screen by the layout.
 const PREFERRED: u16 = 1000;
 
-/// Blank cells between the inner frame and the text, so that the text does not touch the border
+/// Blank cells between the frame and the text, so that the text does not touch the border
 /// (the editor leaves a gap before its text too).
 const TEXT_INDENT: u16 = 1;
 
@@ -121,8 +123,7 @@ pub fn open<M: Clone + 'static>(
     let view = ui.add(view);
     let button = ui.add(Button::<M>::new("Close").closes_float());
     let keys = ui.add(DismissKeys::new(view, button));
-    let inner = ui.add(Frame::new(keys));
-    let dialog = Dialog::<M>::new(title, inner, Vec::new());
+    let dialog = Dialog::<M>::new(title, keys, Vec::new());
     let options = dialog.float_options().disposing();
     let dialog = ui.add(dialog);
     ui.open_float(dialog, options);

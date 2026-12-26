@@ -4,28 +4,28 @@ expression: f.h.snapshot()
 ---
 --- text ---
 |┌──────────────| Sample |──────────────┐
-|│┌────────────────────────────────────┐│
-|││ line 1                             ││
-|││ line 2                             ││
-|││ line 3                             ││
-|││ line 4                             ││
-|││ line 5                             ││
-|││ line 6                             ││
-|││ line 7                             ││
-|││              <Close>               ││
-|│└────────────────────────────────────┘│
+|│ line 1                               │
+|│ line 2                               │
+|│ line 3                               │
+|│ line 4                               │
+|│ line 5                               │
+|│ line 6                               │
+|│ line 7                               │
+|│ line 8                               │
+|│ line 9                               │
+|│               <Close>                │
 |└──────────────────────────────────────┘
 --- styles ---
 |aaaaaaaaaaaaaaaabbbbbbbbaaaaaaaaaaaaaaaa
-|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-|aacccccccccccccccccccccccccccccccccccdaa
-|aaccccccccccccccccccccccccccccccccccceaa
-|aaccccccccccccccccccccccccccccccccccceaa
-|aaccccccccccccccccccccccccccccccccccceaa
-|aaccccccccccccccccccccccccccccccccccceaa
-|aaccccccccccccccccccccccccccccccccccceaa
-|aaccccccccccccccccccccccccccccccccccceaa
-|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+|acccccccccccccccccccccccccccccccccccccda
+|acccccccccccccccccccccccccccccccccccccda
+|acccccccccccccccccccccccccccccccccccccea
+|acccccccccccccccccccccccccccccccccccccea
+|acccccccccccccccccccccccccccccccccccccea
+|acccccccccccccccccccccccccccccccccccccea
+|acccccccccccccccccccccccccccccccccccccea
+|acccccccccccccccccccccccccccccccccccccea
+|acccccccccccccccccccccccccccccccccccccea
 |aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 |aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 a = #ffffff on #777777

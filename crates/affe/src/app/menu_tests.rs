@@ -715,7 +715,7 @@ fn f12_opens_the_readme_with_the_help_header() {
     assert!(screen.contains("Press Esc to close this dialog."));
     let header = f.row_of("Congratulations").unwrap();
     assert!(
-        lines[header as usize].contains("││     Congratulations"),
+        lines[header as usize].starts_with("│     Congratulations"),
         "one blank cell before the text, then the header's four spaces of indentation: {:?}",
         lines[header as usize]
     );
@@ -766,22 +766,17 @@ fn f7_does_nothing_while_a_dialog_is_open() {
 }
 
 #[test]
-fn help_dialogs_fill_the_screen_with_a_frame_inside_a_frame_and_a_close_button() {
+fn help_dialogs_fill_the_screen_with_a_single_frame_and_a_close_button() {
     let mut f = Fixture::for_snapshot("abc\n", 50, 14);
     f.h.press(KeyCode::F(12));
     let lines = f.h.lines();
     assert!(lines[0].starts_with('┌') && lines[0].ends_with('┐'));
-    assert!(
-        lines[1].starts_with("│┌") && lines[1].ends_with("┐│"),
-        "{:?}",
-        lines[1]
-    );
-    assert!(lines[11].contains("<Close>"), "{:?}", lines[11]);
-    assert!(
-        lines[12].starts_with("│└") && lines[12].ends_with("┘│"),
-        "{:?}",
-        lines[12]
-    );
+    // No frame inside the frame: the rows below the title are text, one cell in.
+    for row in &lines[1..12] {
+        assert!(row.starts_with("│ ") && row.ends_with('│'), "{row:?}");
+        assert!(!row.contains("││") && !row.contains('┌'), "{row:?}");
+    }
+    assert!(lines[12].contains("<Close>"), "{:?}", lines[12]);
     assert!(
         lines[13].starts_with("└─") && lines[13].ends_with("─┘"),
         "{:?}",
@@ -817,9 +812,9 @@ fn help_dialog_scrolls_with_the_keys_and_the_wheel() {
     let mut f = Fixture::sized("abc\n", 80, 24);
     f.h.press(KeyCode::F(12));
     assert_eq!(f.scroll_view().scroll(), 0);
-    // The text view is 24 - 4 frame rows - 1 button row = 19 rows: a page is 18 rows.
+    // The text view is 24 - 2 frame rows - 1 button row = 21 rows: a page is 20 rows.
     f.h.press(KeyCode::PageDown);
-    assert_eq!(f.scroll_view().scroll(), 18);
+    assert_eq!(f.scroll_view().scroll(), 20);
     f.h.press(KeyCode::PageUp);
     assert_eq!(f.scroll_view().scroll(), 0);
     f.h.press(KeyCode::Down);
@@ -829,7 +824,7 @@ fn help_dialog_scrolls_with_the_keys_and_the_wheel() {
     assert_eq!(f.scroll_view().scroll(), 1);
     f.h.press(KeyCode::End);
     let last = f.scroll_view().scroll();
-    assert!(last > 18, "the Readme is longer than a page");
+    assert!(last > 20, "the Readme is longer than a page");
     f.h.press(KeyCode::Home);
     assert_eq!(f.scroll_view().scroll(), 0);
     f.wheel(WheelDirection::Down, 10, 8);
