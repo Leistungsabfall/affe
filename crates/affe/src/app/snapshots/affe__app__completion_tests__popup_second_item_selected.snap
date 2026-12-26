@@ -7,10 +7,10 @@ expression: f.h.snapshot()
 | notes.txt*
 | 1   foobar Foo2 food bar_foo
 | 2   food
-|          foobar
-|          food
-|          Foo2
-|          bar_foo
+|         foobar
+|         food
+|         Foo2
+|         bar_foo
 |
 |
 | Esc = Exit | F7 = Menu |      2:5   🐵
@@ -19,10 +19,10 @@ expression: f.h.snapshot()
 |bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 |bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
 |dddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
-|bbbaaaaaaeeeeeeeeeaaaaaaaaaaaaaaaaaaaacb
-|bbbaaaaaafffffffffaaaaaaaaaaaaaaaaaaaacb
-|bbbaaaaaaeeeeeeeeeaaaaaaaaaaaaaaaaaaaacb
-|bbbaaaaaaeeeeeeeeeaaaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaeeeeeeeeecaaaaaaaaaaaaaaaaaaaacb
+|bbbaaaaafffffffffcaaaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaeeeeeeeeecaaaaaaaaaaaaaaaaaaaacb
+|bbbaaaaaeeeeeeeeecaaaaaaaaaaaaaaaaaaaacb
 |bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
 |bbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacb
 |bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
@@ -30,6 +30,6 @@ a = #cccccc on #333333
 b = #cccccc on #444444
 c = #cccccc on #888888
 d = #444444 on #888888
-e = #ffffff on #008888
-f = #000000 on #00aaaa
+e = #000000 on #bbbbbb
+f = #ffffff on #888888
 cursor = 9,3

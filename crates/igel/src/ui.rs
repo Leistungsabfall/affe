@@ -115,7 +115,7 @@ struct FloatEntry {
     options: FloatOptions,
     /// The widget to focus again when the float closes (set when the float took focus).
     restore_focus: Option<WidgetId>,
-    /// The last known text-cursor cell for [`Placement::Cursor`].
+    /// The last known menu-anchor cell for [`Placement::Cursor`].
     anchor: Option<(u16, u16)>,
     /// Where the float was drawn in the previous render.
     rect: Rect,
@@ -1244,7 +1244,7 @@ impl<M: 'static> Ui<M> {
             Placement::Anchored { x, y } => anchor_popup((x, y), (width, height), screen),
             Placement::Cursor => {
                 let inside = self.focused.is_some_and(|f| self.in_subtree(f, root));
-                let live = if inside { None } else { self.focused_cursor() };
+                let live = if inside { None } else { self.focused_menu() };
                 if live.is_some() {
                     self.floats[i].anchor = live;
                 }
@@ -1257,13 +1257,14 @@ impl<M: 'static> Ui<M> {
         }
     }
 
-    /// The text-cursor cell of the focused widget, from its latest drawn rectangle.
-    fn focused_cursor(&self) -> Option<(u16, u16)> {
+    /// The menu-anchor cell of the focused widget ([`Widget::menu_position`], by default its text
+    /// cursor), from its latest drawn rectangle.
+    fn focused_menu(&self) -> Option<(u16, u16)> {
         let node = self.node(self.focused?)?;
         if node.rect.is_empty() {
             return None;
         }
-        node.widget.cursor_position(node.rect)
+        node.widget.menu_position(node.rect)
     }
 }
 

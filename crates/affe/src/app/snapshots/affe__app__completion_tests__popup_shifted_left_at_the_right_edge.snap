@@ -8,7 +8,7 @@ expression: f.h.snapshot()
 | 1   fooba
 | ↳   r
 | 2   foo
-|     foobar
+|    foobar
 |
 |
 |
@@ -20,7 +20,7 @@ expression: f.h.snapshot()
 |bbbaaaaaaacb
 |dddaaaaaaacb
 |eeeaaaaaaacb
-|bbbaffffffff
+|bbbffffffffc
 |bbbaaaaaaacb
 |bbbaaaaaaacb
 |bbbaaaaaaacb
@@ -31,5 +31,5 @@ b = #cccccc on #444444
 c = #cccccc on #888888
 d = #cccccc on #444444 bold
 e = #444444 on #888888
-f = #ffffff on #008888
+f = #000000 on #bbbbbb
 cursor = 8,4

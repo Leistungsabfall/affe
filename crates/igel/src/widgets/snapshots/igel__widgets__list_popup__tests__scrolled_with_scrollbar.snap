@@ -54,8 +54,8 @@ expression: h.snapshot()
 |bbbbbbbbbbbbbbbbbbbbbbbb
 a = #ffffff on #333333
 b = #cccccc on #333333
-c = #ffffff on #008888
+c = #000000 on #bbbbbb
 d = #cccccc on #444444
 e = #cccccc on #888888
-f = #000000 on #00aaaa
+f = #ffffff on #888888
 cursor = 1,0

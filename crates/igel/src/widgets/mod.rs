@@ -51,7 +51,9 @@ pub use dialog::{Dialog, open_message_dialog};
 pub use frame::Frame;
 pub use label::Label;
 pub use line_input::LineInput;
-pub use list_popup::{LIST_POPUP_MAX_HEIGHT, LIST_POPUP_SCROLL_OFFSET, ListPopup};
+pub use list_popup::{
+    LIST_POPUP_MAX_HEIGHT, LIST_POPUP_MIN_WIDTH, LIST_POPUP_SCROLL_OFFSET, ListPopup,
+};
 pub use menu::{Menu, MenuBar, MenuBarHandle, MenuDropdown, MenuItem, add_menu_bar};
 pub use scroll_view::{ScrollView, Span};
 
@@ -83,8 +85,8 @@ pub fn default_stylesheet() -> Stylesheet {
         ("find-and-replace-textfield", "#000 bg:#aaa"),
         ("find-and-replace-textfield-no-match", "#000 bg:#faa"),
         ("completion-menu", "#000 bg:#bbb"),
-        ("completion-menu.completion", "#fff bg:#088"),
-        ("completion-menu.completion.current", "#000 bg:#0aa"),
+        ("completion-menu.completion", ""),
+        ("completion-menu.completion.current", "#fff bg:#888"),
     ])
     .expect("the default stylesheet is valid")
 }

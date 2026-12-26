@@ -72,6 +72,8 @@ struct State {
     selected: Option<usize>,
     /// Where the prefix starts.
     start: usize,
+    /// Where the cursor was when the popup opened (behind the prefix).
+    origin: usize,
     /// The revision and cursor the last edit of ours left; anything else means the text moved on.
     expected: (u64, usize),
 }
@@ -128,6 +130,13 @@ impl Completer {
             items: &s.items,
             selected: s.selected,
         })
+    }
+
+    /// Where the popup is anchored: the cursor position when it opened, or the cursor if that is
+    /// further left (prompt_toolkit's menu position: `min(cursor_position,
+    /// original_document.cursor_position)`). So the popup stays in place while one browses.
+    pub fn menu_anchor(&self, buf: &TextBuffer) -> Option<usize> {
+        self.state.as_ref().map(|s| s.origin.min(buf.cursor()))
     }
 
     /// The word index, once built.
@@ -246,7 +255,11 @@ impl Completer {
             // The selection is gone with any text change (`_text_changed`); drop it before the
             // edit so that withdrawing the edit does not bring it back.
             buf.clear_selection();
-            buf.replace_range(state.start..buf.cursor(), &state.items[i]);
+            let item = &state.items[i];
+            buf.replace_range(state.start..buf.cursor(), item);
+            // The cursor goes behind the suggestion, also for an empty prefix (where
+            // `replace_range` would leave it in front of the inserted text).
+            buf.set_cursor(state.start + item.chars().count());
         }
         state.expected = (buf.revision(), buf.cursor());
     }
@@ -271,6 +284,7 @@ impl Completer {
                 items,
                 selected: None,
                 start: cursor - prefix_chars,
+                origin: cursor,
                 expected: (buf.revision(), cursor),
             })
         };

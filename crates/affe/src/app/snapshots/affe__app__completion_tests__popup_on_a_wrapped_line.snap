@@ -21,15 +21,15 @@ expression: f.h.snapshot()
 |dddaaaaaaaaaaaaaaaaaaaaaaaaacb
 |dddaaaaaaaaaaaaaaaaaaaaaaaaacb
 |eeeaaaaaaaaaaaaaaaaaaaaaaaaacb
-|bbbaaaaafffffffffaaaaaaaaaaacb
-|bbbaaaaafffffffffaaaaaaaaaaacb
-|bbbaaaaafffffffffaaaaaaaaaaacb
-|bbbaaaaafffffffffaaaaaaaaaaacb
+|bbbaaaaafffffffffcaaaaaaaaaacb
+|bbbaaaaafffffffffcaaaaaaaaaacb
+|bbbaaaaafffffffffcaaaaaaaaaacb
+|bbbaaaaafffffffffcaaaaaaaaaacb
 |bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 a = #cccccc on #333333
 b = #cccccc on #444444
 c = #cccccc on #888888
 d = #cccccc on #444444 bold
 e = #444444 on #888888
-f = #ffffff on #008888
+f = #000000 on #bbbbbb
 cursor = 8,5

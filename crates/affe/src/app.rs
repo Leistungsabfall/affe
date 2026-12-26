@@ -34,7 +34,8 @@
 //! # Completion
 //!
 //! The completion state lives in the editor ([`crate::completion`]), which also routes its keys.
-//! The popup is a `ListPopup` float anchored at the editor's text cursor that
+//! The popup is a `ListPopup` float anchored at the editor's menu position (where the cursor was
+//! when it opened, so it stays in place while one browses) that
 //! [`AffeApp::sync_completion`] shows, updates and hides before every frame from that state; a
 //! click on one of its items arrives as [`Msg::CompletionPick`]. Esc cancels an active
 //! completion before anything else ([`AffeApp::request_exit`]).
@@ -453,7 +454,7 @@ impl AffeApp {
     }
 
     /// Shows, updates or hides the completion popup from the editor's state, right before each
-    /// frame. The popup is a non-modal float anchored at the text cursor of the focused editor; it
+    /// frame. The popup is a non-modal float anchored at the menu position of the focused editor; it
     /// is hidden while something else has the focus (a toolbar field, a dialog). Its items are
     /// only replaced when the editor made a new list, and the selection only moves when it
     /// changed, so that scrolling the popup with the wheel is not undone by every frame.

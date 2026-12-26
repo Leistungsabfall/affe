@@ -105,6 +105,9 @@ pub struct EditorView {
     text_area: Rect,
     /// The cursor cell relative to the widget area, from the last render.
     cursor_cell: Option<(u16, u16)>,
+    /// Where the completion popup is anchored (see [`Completer::menu_anchor`]), like
+    /// `cursor_cell`; `None` without a popup or when that cell is off-screen.
+    menu_cell: Option<(u16, u16)>,
     /// The rows drawn in the text area by the last render, top to bottom (for the mouse).
     screen_rows: Vec<ScreenRow>,
     /// The scrollbar column and its button in the last render (for dragging it); `None` if no
@@ -155,6 +158,7 @@ impl EditorView {
             margins: MarginSet::standard(),
             text_area: Rect::default(),
             cursor_cell: None,
+            menu_cell: None,
             screen_rows: Vec::new(),
             scrollbar: None,
             mouse: mouse::MouseState::default(),
@@ -520,6 +524,11 @@ impl EditorView {
         let mut displayed_lines = Vec::new();
         self.screen_rows.clear();
         self.cursor_cell = None;
+        self.menu_cell = None;
+        let menu = self
+            .completion
+            .menu_anchor(&self.buffer)
+            .map(|at| self.buffer.char_to_line_col(at));
         while y < height && line < self.buffer.line_count() {
             let layout = self.layout_line(line, width);
             let line_start = self.buffer.line_start(line);
@@ -552,6 +561,9 @@ impl EditorView {
                 rows = rows.max(end_cell.0 + 1);
             }
             let cursor_row = (line == cursor_line).then(|| layout.cursor_pos(cursor_col));
+            let menu_row = menu
+                .filter(|(menu_line, _)| *menu_line == line)
+                .map(|(_, col)| layout.cursor_pos(col));
             if let Some((row, _)) = cursor_row {
                 rows = rows.max(row + 1); // the virtual row of a cursor after a full last row
             }
@@ -608,6 +620,11 @@ impl EditorView {
                 {
                     self.cursor_cell = Some((ccol.min(width.saturating_sub(1)) as u16, y as u16));
                 }
+                if let Some((mrow, mcol)) = menu_row
+                    && mrow == row
+                {
+                    self.menu_cell = Some((mcol.min(width.saturating_sub(1)) as u16, y as u16));
+                }
                 displayed_lines.push(line);
                 self.screen_rows.push(ScreenRow { line, row });
                 y += 1;
@@ -634,6 +651,7 @@ impl<M: 'static> Widget<M> for EditorView {
         let text_area = margins.text_area(area);
         self.text_area = text_area;
         self.cursor_cell = None;
+        self.menu_cell = None;
         self.screen_rows.clear();
         let displayed_lines = if text_area.is_empty() {
             Vec::new()
@@ -679,6 +697,9 @@ impl<M: 'static> Widget<M> for EditorView {
         if let Some((x, y)) = self.cursor_cell {
             self.cursor_cell = Some((x + text_area.x - area.x, y + text_area.y - area.y));
         }
+        if let Some((x, y)) = self.menu_cell {
+            self.menu_cell = Some((x + text_area.x - area.x, y + text_area.y - area.y));
+        }
     }
 
     fn handle_event(&mut self, event: &InputEvent, ctx: &mut EventCtx<'_, M>) -> EventResult {
@@ -695,6 +716,11 @@ impl<M: 'static> Widget<M> for EditorView {
 
     fn cursor_position(&self, area: Rect) -> Option<(u16, u16)> {
         let (x, y) = self.cursor_cell?;
+        Some((area.x + x, area.y + y))
+    }
+
+    fn menu_position(&self, area: Rect) -> Option<(u16, u16)> {
+        let (x, y) = self.menu_cell.or(self.cursor_cell)?;
         Some((area.x + x, area.y + y))
     }
 }

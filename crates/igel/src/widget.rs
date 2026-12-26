@@ -99,8 +99,9 @@ pub enum Placement {
         /// Row of the anchor cell.
         y: u16,
     },
-    /// Like [`Placement::Anchored`], following the text cursor of the focused widget
-    /// ([`Widget::cursor_position`]), recomputed every frame (completion popups).
+    /// Like [`Placement::Anchored`], following the menu position of the focused widget
+    /// ([`Widget::menu_position`], by default its text cursor), recomputed every frame
+    /// (completion popups).
     Cursor,
     /// Exactly this rectangle (clipped to the screen).
     Fixed(Rect),
@@ -435,6 +436,13 @@ pub trait Widget<M = ()>: Any {
     fn cursor_position(&self, area: Rect) -> Option<(u16, u16)> {
         let _ = area;
         None
+    }
+
+    /// Where a [`Placement::Cursor`] float (a completion menu) is anchored while this widget has
+    /// focus, in absolute screen coordinates, given the `area` it was last drawn in (prompt_toolkit's
+    /// `menu_position`). The default is the text cursor ([`Widget::cursor_position`]).
+    fn menu_position(&self, area: Rect) -> Option<(u16, u16)> {
+        self.cursor_position(area)
     }
 
     /// The size the widget would like along `axis` when `cross` cells are available across the

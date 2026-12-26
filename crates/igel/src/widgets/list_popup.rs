@@ -11,6 +11,9 @@ use super::{put, scrollbar, to_u16};
 /// The most rows a [`ListPopup`] asks for (`CompletionsMenu(max_height=16)`).
 pub const LIST_POPUP_MAX_HEIGHT: u16 = 16;
 
+/// The least width of the items column, padding included (`CompletionsMenuControl.MIN_WIDTH`).
+pub const LIST_POPUP_MIN_WIDTH: usize = 7;
+
 /// How many rows around the selected item are kept visible while scrolling
 /// (`CompletionsMenu(scroll_offset=1)`).
 pub const LIST_POPUP_SCROLL_OFFSET: usize = 1;
@@ -42,8 +45,9 @@ type OnPick<M> = Box<dyn Fn(usize) -> M>;
 ///
 /// # Size and scrolling
 ///
-/// The popup is as wide as its longest item plus one cell of padding on each side (plus a
-/// scrollbar column when there are more than [`LIST_POPUP_MAX_HEIGHT`] items) and at most
+/// The popup is as wide as its longest item plus one cell of padding on each side, at least
+/// [`LIST_POPUP_MIN_WIDTH`] cells, plus a scrollbar column on the right that is always there (its
+/// button fills it when every item is visible, as in prompt_toolkit), and at most
 /// [`LIST_POPUP_MAX_HEIGHT`] rows high; the `Ui` shortens it further when the screen is small. When
 /// the selection moves, the view scrolls just enough to keep [`LIST_POPUP_SCROLL_OFFSET`] rows
 /// between the selected item and the edge of the box (except at the ends of the list). Clicking an
@@ -231,8 +235,8 @@ impl<M: 'static> Widget<M> for ListPopup<M> {
             .top
             .min(self.items.len().saturating_sub(usize::from(area.height)));
         let rows = usize::from(area.height);
-        let scrolls = self.items.len() > rows;
-        let text_width = area.width - u16::from(scrolls && area.width > 1);
+        let bar = area.width > 1;
+        let text_width = area.width - u16::from(bar);
         let item = ctx.style("class:completion-menu class:completion-menu.completion");
         let current = ctx.style("class:completion-menu class:completion-menu.completion.current");
         let text_area = Rect::new(area.x, area.y, text_width, area.height);
@@ -253,7 +257,7 @@ impl<M: 'static> Widget<M> for ListPopup<M> {
             buf.fill(Rect::new(area.x, y, text_width, 1), style);
             put(buf, text_area, area.x + 1, y, text, style);
         }
-        if scrolls && area.width > 1 {
+        if bar {
             let thumb = scrollbar::thumb(area.height, self.items.len(), self.top, rows);
             scrollbar::draw(
                 buf,
@@ -273,10 +277,7 @@ impl<M: 'static> Widget<M> for ListPopup<M> {
         let row = usize::from(m.y.saturating_sub(area.y));
         let index = self.top + row;
         let rows = usize::from(area.height);
-        let on_bar = self.items.len() > rows
-            && area.width > 1
-            && m.x == area.x + area.width - 1
-            && area.contains(m.x, m.y);
+        let on_bar = area.width > 1 && m.x == area.x + area.width - 1 && area.contains(m.x, m.y);
         match m.kind {
             // The scrollbar: a press grabs the button, drag and release move it (no pick).
             MouseKind::Down(MouseButton::Left) if on_bar => {
@@ -329,8 +330,7 @@ impl<M: 'static> Widget<M> for ListPopup<M> {
     fn dimension(&self, axis: Axis, _cross: u16, _query: &dyn LayoutQuery) -> Dimension {
         match axis {
             Axis::Horizontal => {
-                let bar = usize::from(self.items.len() > usize::from(LIST_POPUP_MAX_HEIGHT));
-                Dimension::fixed(to_u16(self.widest + 2 + bar))
+                Dimension::fixed(to_u16((self.widest + 2).max(LIST_POPUP_MIN_WIDTH) + 1))
             }
             Axis::Vertical => Dimension::fixed(to_u16(self.items.len()).min(LIST_POPUP_MAX_HEIGHT)),
         }
@@ -400,7 +400,8 @@ mod tests {
     fn size_is_longest_item_plus_padding_and_at_most_16_rows() {
         let (h, id, _) = open(30, 30, vec!["a".into(), "bcdef".into(), "世界".into()]);
         let r = h.ui.float_rect(id).unwrap();
-        assert_eq!((r.x, r.y, r.width, r.height), (4, 3, 7, 3));
+        // At least 7 for the items, and the scrollbar column.
+        assert_eq!((r.x, r.y, r.width, r.height), (4, 3, 8, 3));
         let (h, id, _) = open(30, 30, words(100));
         let r = h.ui.float_rect(id).unwrap();
         // 6 + 2 padding + 1 scrollbar column; capped at 16 rows.
@@ -552,13 +553,20 @@ mod tests {
     }
 
     #[test]
-    fn scrollbar_appears_only_when_items_exceed_the_height() {
-        let grey = Some(Color::Rgb(0x88, 0x88, 0x88));
+    fn the_scrollbar_column_is_always_there_and_full_while_every_item_is_visible() {
+        let button = Some(Color::Rgb(0x88, 0x88, 0x88));
+        let bar = |h: &Harness<String>, r: Rect| -> Vec<_> {
+            (r.y..r.bottom() as u16)
+                .map(|y| h.tb.style_at(r.right() as u16 - 1, y).bg)
+                .collect()
+        };
         let (h, id, _) = open(24, 30, words(16));
         let r = h.ui.float_rect(id).unwrap();
-        assert_ne!(h.tb.style_at(r.right() as u16 - 1, r.y).bg, grey);
+        assert!(bar(&h, r).iter().all(|bg| *bg == button));
         let (h, id, _) = open(24, 30, words(17));
         let r = h.ui.float_rect(id).unwrap();
-        assert_eq!(h.tb.style_at(r.right() as u16 - 1, r.y).bg, grey);
+        let rows = bar(&h, r);
+        assert_eq!(rows[0], button);
+        assert!(rows.iter().any(|bg| *bg != button), "the track shows");
     }
 }

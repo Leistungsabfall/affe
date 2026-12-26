@@ -14,15 +14,15 @@ expression: f.h.snapshot()
 --- styles ---
 |aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 |bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-|bbbaaaaacccccccccaaaaaaaaaaadb
-|bbbaaaaacccccccccaaaaaaaaaaadb
-|bbbaaaaacccccccccaaaaaaaaaaadb
-|bbbaaaaacccccccccaaaaaaaaaaadb
+|bbbaaaaacccccccccdaaaaaaaaaadb
+|bbbaaaaacccccccccdaaaaaaaaaadb
+|bbbaaaaacccccccccdaaaaaaaaaadb
+|bbbaaaaacccccccccdaaaaaaaaaadb
 |eeeaaaaaaaaaaaaaaaaaaaaaaaaadb
 |bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 a = #cccccc on #333333
 b = #cccccc on #444444
-c = #ffffff on #008888
+c = #000000 on #bbbbbb
 d = #cccccc on #888888
 e = #444444 on #888888
 cursor = 8,6

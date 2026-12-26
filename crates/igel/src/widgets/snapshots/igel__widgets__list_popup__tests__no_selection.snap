@@ -16,13 +16,14 @@ expression: h.snapshot()
 |aaaaaaaaaaaaaaaaaaaaaaaa
 |bbbbbbbbbbbbbbbbbbbbbbbb
 |bbbbbbbbbbbbbbbbbbbbbbbb
-|bbbbccccccccbbbbbbbbbbbb
-|bbbbccccccccbbbbbbbbbbbb
-|bbbbccccccccbbbbbbbbbbbb
-|bbbbccccccccbbbbbbbbbbbb
-|bbbbccccccccbbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
+|bbbbccccccccdbbbbbbbbbbb
 |bbbbbbbbbbbbbbbbbbbbbbbb
 a = #ffffff on #333333
 b = #cccccc on #333333
-c = #ffffff on #008888
+c = #000000 on #bbbbbb
+d = #cccccc on #888888
 cursor = 1,0

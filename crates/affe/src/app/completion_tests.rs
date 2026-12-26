@@ -119,12 +119,12 @@ fn ctrl_space_opens_the_popup_below_the_cursor_without_selecting() {
     assert!(f.active());
     assert_eq!(f.last_line(), "foo");
     // Anchored at the cursor cell: the next row, the same column, as wide as the longest item
-    // plus a space on each side.
+    // plus a space on each side and the scrollbar column.
     let (cx, cy) = f.h.tb.cursor().unwrap();
     let rect = f.rect().unwrap();
     assert_eq!(
         (rect.x, rect.y, rect.width, rect.height),
-        (cx, cy + 1, 9, 4)
+        (cx, cy + 1, 10, 4)
     );
     insta::assert_snapshot!("popup_below_the_cursor", f.h.snapshot());
 }
@@ -169,15 +169,20 @@ fn tab_and_down_select_the_next_item_and_shift_tab_and_up_the_previous() {
 }
 
 #[test]
-fn the_selected_item_is_highlighted_and_the_popup_follows_the_cursor() {
+fn the_selected_item_is_highlighted_and_the_popup_stays_in_place() {
     let mut f = Fx::foo();
     f.ctrl_space();
+    let opened = f.rect().unwrap();
     f.h.press(KeyCode::Tab);
     f.h.press(KeyCode::Tab);
     assert_eq!(f.selected(), Some(1));
-    let (cx, cy) = f.h.tb.cursor().unwrap();
-    assert_eq!(f.rect().unwrap().x, cx, "anchored at the moved cursor");
-    assert_eq!(f.rect().unwrap().y, cy + 1);
+    let (cx, _) = f.h.tb.cursor().unwrap();
+    assert!(cx > opened.x, "the inserted item moved the cursor");
+    assert_eq!(
+        f.rect().unwrap(),
+        opened,
+        "anchored where the cursor was when it opened"
+    );
     insta::assert_snapshot!("popup_second_item_selected", f.h.snapshot());
 }
 
@@ -207,6 +212,29 @@ fn enter_without_a_selection_closes_too() {
         (f.items(), f.active(), f.last_line().as_str()),
         (None, false, "foo")
     );
+}
+
+#[test]
+fn the_cursor_is_behind_the_inserted_suggestion_also_without_a_prefix() {
+    let mut f = Fx::at_end(DOC, 40, 10);
+    f.h.type_text("x = ");
+    f.ctrl_space();
+    f.h.press(KeyCode::Down);
+    assert_eq!(f.last_line(), "x = bar_foo");
+    assert_eq!(f.h.app.editor().buffer().cursor_line_col().1, 11);
+    // Browsing on and accepting keeps it behind the item; typing continues there.
+    f.h.press(KeyCode::Down);
+    f.h.press(KeyCode::Enter);
+    assert_eq!(f.last_line(), "x = Foo2");
+    f.h.type_text("!");
+    assert_eq!(f.last_line(), "x = Foo2!");
+    // Picking with a click too.
+    f.h.type_text(" ");
+    f.ctrl_space();
+    let rect = f.rect().unwrap();
+    f.click(rect.x + 1, rect.y);
+    assert_eq!(f.last_line(), "x = Foo2! bar_foo");
+    assert_eq!(f.h.app.editor().buffer().cursor_line_col().1, 17);
 }
 
 #[test]
@@ -529,7 +557,7 @@ fn a_popup_at_the_right_edge_is_shifted_left_to_fit() {
     f.ctrl_space();
     let (cx, _) = f.h.tb.cursor().unwrap();
     let rect = f.rect().unwrap();
-    assert_eq!(rect.width, 8);
+    assert_eq!(rect.width, 9);
     assert!(
         rect.x < cx && rect.x + rect.width <= 12,
         "{rect:?} for a cursor at {cx}"
