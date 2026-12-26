@@ -89,16 +89,26 @@
     opacity: 1;
 }
 
+/* Clip the rounded corners of the window in the video (radius about 29 of 1850 x 1043 px): browsers
+   colour-manage video differently, so the page colour painted into the corners never quite
+   matches the page. */
+.window-video {
+    border-radius: 1.57% / 2.78%;
+}
+
 .carousel-caption {
     background: rgba(48, 48, 48, 0.8);
 }
 
+/* The icons are white: a dark outline keeps them visible on light screenshots (the diagram). */
 .carousel-control-next-icon {
     background-size: 200% 200%;
+    filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);
 }
 
 .carousel-control-prev-icon {
     background-size: 200% 200%;
+    filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);
 }
 
 a {

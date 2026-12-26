@@ -89,11 +89,15 @@ cd affe
 cargo build --release -p affe
 ```
 
+(`./build.sh` does the same and copies the binary to `./affe`.)
+
 To run all tests of the workspace (`--no-fail-fast` keeps going when a test binary fails, so every test runs and all failures are listed at the end):
 
 ```sh
 cargo test --workspace --no-fail-fast
 ```
+
+(or `./test.sh`, which runs this command)
 
 Then, to start `affe`, run:
 
